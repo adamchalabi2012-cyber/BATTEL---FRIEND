@@ -80,6 +80,8 @@ input[type=number],input[type=text]{font-family:inherit;color:var(--tx);backgrou
 @media (orientation:portrait){.gm #rot{display:flex}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -95,13 +97,14 @@ input[type=number],input[type=text]{font-family:inherit;color:var(--tx);backgrou
  <div id="rot"><div style="font-size:60px">📱</div><div id="rt"></div></div>
 </div>
 <script>
-// Gmail sign-in: paste your Google OAuth Web Client ID here (Google Cloud Console).
-const CLIENT_ID='';
+// Gmail sign-in through Firebase Authentication (project light-wars)
+const firebaseConfig={apiKey:"AIzaSyBrygA_5L2CXigDtqYYW9tJLzDxDSwbPnU",authDomain:"light-wars.firebaseapp.com",databaseURL:"https://light-wars-default-rtdb.firebaseio.com",projectId:"light-wars",storageBucket:"light-wars.firebasestorage.app",messagingSenderId:"850293810489",appId:"1:850293810489:web:1d7aaafb8473702616b4e8",measurementId:"G-ZLH5P5CNFJ"};
+let auth=null;try{firebase.initializeApp(firebaseConfig);auth=firebase.auth()}catch(e){}
 const L=[['ar','العربية'],['en','English'],['fr','Français'],['es','Español'],['de','Deutsch'],['pt','Português'],['tr','Türkçe'],['ru','Русский'],['it','Italiano'],['zh','中文'],['ja','日本語'],['hi','हिन्दी']];
 const T={
-ar:{age:'كم عمرك؟',cont:'متابعة',under:'اللعبة للبالغين فقط (18+). لا يمكنك الدخول.',acct:'تسجيل الدخول',guest:'الدخول كضيف',perm:'الكاميرا والموقع',permd:'الكاميرا هي خلفية اللعبة، والموقع يحدد منطقتك.',enable:'تفعيل',camno:'الكاميرا محظورة. اسمح بها من إعدادات المتصفح ثم أعد المحاولة.',name:'اسم اللاعب',gal:'من المعرض',sug:'اقتراحات',save:'حفظ',chg:'تغيير حساب Gmail',out:'تسجيل الخروج',play:'العب',weap:'الأسلحة',dark:'مظلم جداً',darkd:'لا تلعب في الظلام.',rot:'أدر هاتفك أفقياً',rl:'تعمير',resume:'استئناف',quit:'خروج',pause:'إيقاف مؤقت',score:'النقاط',setcid:'أضف معرّف Google (CLIENT_ID) في الكود لتفعيل الدخول بـ Gmail.',again:'العب مجدداً',menu:'القائمة',lang:'اللغة',prof:'الملف الشخصي'},
-en:{age:'Enter your age',cont:'Continue',under:'This game is for players 18 and over. You can’t enter.',acct:'Sign in',guest:'Play as guest',perm:'Camera & location',permd:'The camera is your game background. Location sets your region.',enable:'Enable',camno:'Camera is blocked. Allow it in your browser settings, then try again.',name:'Player name',gal:'From gallery',sug:'Suggestions',save:'Save',chg:'Change Gmail account',out:'Log out',play:'Play',weap:'Weapons',dark:'Too dark',darkd:'Don’t play in the dark.',rot:'Rotate your phone to landscape',rl:'RELOAD',resume:'Resume',quit:'Quit',pause:'Paused',score:'Score',setcid:'Add your Google CLIENT_ID in the code to enable Gmail sign-in.',again:'Play again',menu:'Menu',lang:'Language',prof:'Profile'},
-fr:{age:'Quel âge avez-vous ?',cont:'Continuer',under:'Ce jeu est réservé aux 18 ans et plus. Vous ne pouvez pas entrer.',acct:'Connexion',guest:'Jouer en invité',perm:'Caméra et position',permd:'La caméra sert de fond de jeu. La position définit votre région.',enable:'Activer',camno:'Caméra bloquée. Autorisez-la dans les réglages du navigateur, puis réessayez.',name:'Pseudo',gal:'Depuis la galerie',sug:'Suggestions',save:'Enregistrer',chg:'Changer de compte Gmail',out:'Se déconnecter',play:'Jouer',weap:'Armes',dark:'Trop sombre',darkd:'Ne jouez pas dans le noir.',rot:'Tournez votre téléphone en paysage',rl:'RECHARGER',resume:'Reprendre',quit:'Quitter',pause:'Pause',score:'Score',setcid:'Ajoutez votre CLIENT_ID Google dans le code pour activer la connexion Gmail.',again:'Rejouer',menu:'Menu',lang:'Langue',prof:'Profil'}};
+ar:{age:'كم عمرك؟',cont:'متابعة',under:'اللعبة للبالغين فقط (18+). لا يمكنك الدخول.',acct:'تسجيل الدخول',guest:'الدخول كضيف',perm:'الكاميرا والموقع',permd:'الكاميرا هي خلفية اللعبة، والموقع يحدد منطقتك.',enable:'تفعيل',camno:'الكاميرا محظورة. اسمح بها من إعدادات المتصفح ثم أعد المحاولة.',name:'اسم اللاعب',gal:'من المعرض',sug:'اقتراحات',save:'حفظ',chg:'تغيير حساب Gmail',out:'تسجيل الخروج',play:'العب',weap:'الأسلحة',dark:'مظلم جداً',darkd:'لا تلعب في الظلام.',rot:'أدر هاتفك أفقياً',rl:'تعمير',resume:'استئناف',quit:'خروج',pause:'إيقاف مؤقت',score:'النقاط',google:'الدخول بحساب Gmail',gerr:'تعذّر تسجيل الدخول',again:'العب مجدداً',menu:'القائمة',lang:'اللغة',prof:'الملف الشخصي'},
+en:{age:'Enter your age',cont:'Continue',under:'This game is for players 18 and over. You can’t enter.',acct:'Sign in',guest:'Play as guest',perm:'Camera & location',permd:'The camera is your game background. Location sets your region.',enable:'Enable',camno:'Camera is blocked. Allow it in your browser settings, then try again.',name:'Player name',gal:'From gallery',sug:'Suggestions',save:'Save',chg:'Change Gmail account',out:'Log out',play:'Play',weap:'Weapons',dark:'Too dark',darkd:'Don’t play in the dark.',rot:'Rotate your phone to landscape',rl:'RELOAD',resume:'Resume',quit:'Quit',pause:'Paused',score:'Score',google:'Sign in with Gmail',gerr:'Sign-in failed',again:'Play again',menu:'Menu',lang:'Language',prof:'Profile'},
+fr:{age:'Quel âge avez-vous ?',cont:'Continuer',under:'Ce jeu est réservé aux 18 ans et plus. Vous ne pouvez pas entrer.',acct:'Connexion',guest:'Jouer en invité',perm:'Caméra et position',permd:'La caméra sert de fond de jeu. La position définit votre région.',enable:'Activer',camno:'Caméra bloquée. Autorisez-la dans les réglages du navigateur, puis réessayez.',name:'Pseudo',gal:'Depuis la galerie',sug:'Suggestions',save:'Enregistrer',chg:'Changer de compte Gmail',out:'Se déconnecter',play:'Jouer',weap:'Armes',dark:'Trop sombre',darkd:'Ne jouez pas dans le noir.',rot:'Tournez votre téléphone en paysage',rl:'RECHARGER',resume:'Reprendre',quit:'Quitter',pause:'Pause',score:'Score',google:'Se connecter avec Gmail',gerr:'Échec de la connexion',again:'Rejouer',menu:'Menu',lang:'Langue',prof:'Profil'}};
 // d=damage m=magazine r=ms between shots rl=reload ms a=auto; p=silhouette path (replace with real images via the img field)
 const W=[
 {n:'P17',d:34,m:17,r:280,rl:1300,p:'M12 8h64v10H58l-4 5v14H38V23l-4-5H12z'},
@@ -132,11 +135,18 @@ function age(){const a=+$('#ag').value;if(!a)return;if(a<18){S.minor=1;sv();bloc
 function blocked(){app(`<h1>18+</h1><p class="err" style="font-size:24px">${t('under')}</p>`)}
 function acct(){app(`<h1>ZONE</h1><div class="ttl"><h2>${t('acct')}</h2></div><div class="w" style="display:grid;gap:12px;justify-items:center"><div id="gb"></div><p class="err" id="ge"></p><button class="bt" onclick="guest()">${t('guest')}</button></div>`);gsi()}
 function guest(){S.user={name:'Player'+(100+Math.floor(Math.random()*900)),guest:1,av:{e:EM[Math.floor(Math.random()*8)]}};sv();route()}
-function gsi(){
- if(!CLIENT_ID){$('#ge').textContent=t('setcid');return}
- const go=()=>{google.accounts.id.initialize({client_id:CLIENT_ID,callback:r=>{try{const p=JSON.parse(decodeURIComponent(escape(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));S.user={name:(p.given_name||p.name||'Player').slice(0,16),email:p.email,av:{img:p.picture}};sv();route()}catch(e){$('#ge').textContent='Error'}}});google.accounts.id.renderButton($('#gb'),{theme:'filled_black',size:'large',shape:'pill'})};
- if(window.google&&google.accounts)go();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=go;document.head.appendChild(s)}
+function gsi(){const b=document.createElement('button');b.className='bt pri';b.textContent='G  '+t('google');b.onclick=gin;$('#gb').appendChild(b)}
+function gset(u){S.user={name:(u.displayName||'Player').split(' ')[0].slice(0,16),email:u.email,av:{img:u.photoURL}};sv();route()}
+async function gin(){
+ if(!auth){$('#ge').textContent=t('gerr');return}
+ const pr=new firebase.auth.GoogleAuthProvider();
+ try{const r=await auth.signInWithPopup(pr);gset(r.user)}
+ catch(e){
+  if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){auth.signInWithRedirect(pr);return}
+  if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')$('#ge').textContent=t('gerr')+' ('+(e.code||'')+')';
+ }
 }
+if(auth)auth.getRedirectResult().then(r=>{if(r&&r.user)gset(r.user)}).catch(()=>{});
 function permS(){app(`<h1>ZONE</h1><div class="ttl"><h2>${t('perm')}</h2></div><p class="w mu" style="font-size:19px">📷 📍<br>${t('permd')}</p><p class="err" id="pe"></p><button class="bt pri" onclick="perm()">${t('enable')}</button>`)}
 async function perm(){
  let ok=0;
@@ -170,7 +180,7 @@ function sa(e){tmp.name=$('#pn').value;tmp.av={e};prof(1)}
 function pick(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const s=Math.min(m.width,m.height);c.getContext('2d').drawImage(m,(m.width-s)/2,(m.height-s)/2,s,s,0,0,128,128);tmp.name=$('#pn').value;tmp.av={img:c.toDataURL('image/jpeg',.82)};prof(1)};m.src=r.result};r.readAsDataURL(f)}
 function psave(){tmp.name=($('#pn').value.trim()||tmp.name).slice(0,16);S.user=tmp;S.lang=$('#pl').value;sv();$('.md').remove();route()}
 function chg(){$('.md').remove();acct()}
-function out(){S.user=null;sv();try{google.accounts.id.disableAutoSelect()}catch(e){}$('.md').remove();route()}
+function out(){S.user=null;sv();try{auth&&auth.signOut()}catch(e){}$('.md').remove();route()}
 
 // ---------- Game ----------
 let G=null,AC;
