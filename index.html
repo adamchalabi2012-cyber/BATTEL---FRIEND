@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>ZONE</title>
+<title>BATTER---FRIEND</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0e0907">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Tajawal:wght@500;800&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
@@ -170,7 +170,7 @@ h1{font-size:54px;line-height:1.05;letter-spacing:.06em;background:linear-gradie
 .lx-em.b{animation:lxfi 1.4s .2s forwards,lxrot 80s linear infinite reverse}
 .lx-em svg{display:block;width:100%;height:100%;fill:none}
 .lx-ct{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,2.2vh,14px);padding-top:2vh}
-.lx-wm{font-weight:700;font-size:min(26vh,150px);line-height:1;letter-spacing:.34em;margin-inline-end:-.34em;padding-bottom:.06em;color:transparent;background:linear-gradient(180deg,var(--g1) 6%,var(--g2) 34%,var(--g3) 58%,#f0d089 78%,var(--g3) 100%);-webkit-background-clip:text;background-clip:text;opacity:0;will-change:transform,opacity;animation:lxwm 1.6s .8s cubic-bezier(.16,.8,.2,1) forwards}
+.lx-wm{font-weight:700;font-size:min(7.4vw,17vh,84px);line-height:1;letter-spacing:.14em;margin-inline-end:-.14em;white-space:nowrap;padding-bottom:.06em;color:transparent;background:linear-gradient(180deg,var(--g1) 6%,var(--g2) 34%,var(--g3) 58%,#f0d089 78%,var(--g3) 100%);-webkit-background-clip:text;background-clip:text;opacity:0;will-change:transform,opacity;animation:lxwm 1.6s .8s cubic-bezier(.16,.8,.2,1) forwards}
 .lx-rl{display:flex;align-items:center;gap:14px;width:min(420px,64vw);opacity:0;animation:lxfi .8s 1.6s forwards}
 .lx-rl b{flex:1;height:1px;background:linear-gradient(90deg,#0000,var(--g2));transform:scaleX(0);will-change:transform;animation:lxsx 1.2s 1.6s cubic-bezier(.3,.7,.2,1) forwards}
 .lx-rl b:last-child{background:linear-gradient(270deg,#0000,var(--g2));transform-origin:100% 50%}.lx-rl b:first-child{transform-origin:0 50%}
@@ -189,7 +189,7 @@ html[lang=ar] .lx-go{padding-left:0}
 .lx-go:before{content:'';position:absolute;inset:-5px;border:1px solid #e8c77555;pointer-events:none;animation:lxbr 3s 4.6s ease-in-out infinite}
 .lx-go:active{background:#e8c775;color:#1a1008}
 .lx-ft{position:absolute;left:0;right:0;bottom:max(14px,calc(11% - 28px));z-index:3;text-align:center;font:500 8px/1 'Barlow Condensed',sans-serif;letter-spacing:.5em;color:#7e6a40;opacity:0;animation:lxfi 1s 3.9s forwards}
-@keyframes lxfi{to{opacity:1}}
+@keyframes lxfi{to{opacity:1}}.act h1{font-size:clamp(15px,2.9vw,24px);white-space:nowrap;line-height:1.1;letter-spacing:.02em}
 @keyframes lxbt{to{transform:translateY(-100%)}}@keyframes lxbb{to{transform:translateY(100%)}}
 @keyframes lxrot{to{transform:rotate(360deg)}}
 @keyframes lxwm{from{opacity:0;transform:scale(1.12) translateZ(0)}to{opacity:1;transform:scale(1) translateZ(0)}}
@@ -285,12 +285,12 @@ function route(){
  if(S.minor)return blocked();if(!S.lang)return langs();if(!S.ok)return ageS();
  if(!S.user)return acct();if(!booted)return intro();home();
 }
-function langs(){app(`<h1>ZONE</h1><div class="ttl"><h2>Language · اللغة</h2></div><div class="lg">${L.map(([c,n])=>`<button onclick="setL('${c}')">${n}</button>`).join('')}</div>`)}
+function langs(){app(`<h1>BATTER---FRIEND</h1><div class="ttl"><h2>Language · اللغة</h2></div><div class="lg">${L.map(([c,n])=>`<button onclick="setL('${c}')">${n}</button>`).join('')}</div>`)}
 function setL(c){S.lang=c;sv();route()}
-function ageS(){app(`<h1>ZONE</h1><div class="ttl"><h2>${t('age')}</h2></div><div class="w"><input id="ag" type="number" inputmode="numeric" min="1" max="99" placeholder="18"></div><button class="bt pri" onclick="age()">${t('cont')}</button>`)}
+function ageS(){app(`<h1>BATTER---FRIEND</h1><div class="ttl"><h2>${t('age')}</h2></div><div class="w"><input id="ag" type="number" inputmode="numeric" min="1" max="99" placeholder="18"></div><button class="bt pri" onclick="age()">${t('cont')}</button>`)}
 function age(){const a=+$('#ag').value;if(!a)return;if(a<18){S.minor=1;sv();blocked()}else{S.ok=1;sv();route()}}
 function blocked(){app(`<h1>18+</h1><p class="err" style="font-size:24px">${t('under')}</p>`)}
-function acct(){app(`<h1>ZONE</h1><div class="ttl"><h2>${t('acct')}</h2></div><div class="w" style="display:grid;gap:12px;justify-items:center"><div id="gb"></div><p class="err" id="ge"></p><button class="bt" onclick="guest()">${t('guest')}</button></div>`);gsi()}
+function acct(){app(`<h1>BATTER---FRIEND</h1><div class="ttl"><h2>${t('acct')}</h2></div><div class="w" style="display:grid;gap:12px;justify-items:center"><div id="gb"></div><p class="err" id="ge"></p><button class="bt" onclick="guest()">${t('guest')}</button></div>`);gsi()}
 function guest(){S.user={name:'Player'+(100+Math.floor(Math.random()*900)),guest:1,av:{e:EM[Math.floor(Math.random()*8)]}};sv();route()}
 function gsi(){const b=document.createElement('button');b.className='bt pri';b.textContent='G  '+t('google');b.onclick=gin;$('#gb').appendChild(b)}
 function gset(u){S.user={name:(u.displayName||'Player').split(' ')[0].slice(0,16),email:u.email,av:{img:u.photoURL}};sv();route()}
@@ -304,7 +304,7 @@ async function gin(){
  }
 }
 if(auth)auth.getRedirectResult().then(r=>{if(r&&r.user)gset(r.user)}).catch(()=>{});
-function permS(){app(`<h1>ZONE</h1><div class="ttl"><h2>${t('perm')}</h2></div><p class="w mu" style="font-size:19px">📷 📍<br>${t('permd')}</p><p class="err" id="pe"></p><button class="bt pri" onclick="perm()">${t('enable')}</button>`)}
+function permS(){app(`<h1>BATTER---FRIEND</h1><div class="ttl"><h2>${t('perm')}</h2></div><p class="w mu" style="font-size:19px">📷 📍<br>${t('permd')}</p><p class="err" id="pe"></p><button class="bt pri" onclick="perm()">${t('enable')}</button>`)}
 async function perm(){
  try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(x=>x.stop())}catch(e){}
  await new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(r,r,{timeout:6000}):r());
@@ -314,7 +314,7 @@ function home(){
  if(!own(S.w||0))S.w=0;
  const u=S.user,w=W[S.w=S.w||0],bar=(l,v)=>`<div class="st">${l}<u><i style="width:${Math.round(v)}%"></i></u></div>`;
  app(`<div class="top"><button class="pf" onclick="prof()">${av(u)}<b>${esc(u.name)}</b></button><span class="sp"></span><div class="chip">🪙 ${S.c}</div><button class="ib" onclick="sett()" aria-label="${t('set')}">⚙</button></div>
- <div class="mn"><div class="act"><h1>ZONE</h1><button class="bt pri big" onclick="play()">${t('play')}</button><div class="row"><button class="bt" onclick="shop()">🛒 ${t('shop')}</button><button class="bt" onclick="roomUI()">👥 ${t('room')}</button></div></div>
+ <div class="mn"><div class="act"><h1>BATTER---FRIEND</h1><button class="bt pri big" onclick="play()">${t('play')}</button><div class="row"><button class="bt" onclick="shop()">🛒 ${t('shop')}</button><button class="bt" onclick="roomUI()">👥 ${t('room')}</button></div></div>
  <div class="stage">${wimg(w)}<div class="sw"><div class="wn">${w.n}</div>${bar('DMG',Math.min(100,w.d/6))}${bar('MAG',Math.min(100,w.m))}${bar('ROF',Math.min(100,60000/w.r/7))}</div></div></div>
  <div class="th">${W.map((x,i)=>own(i)?`<button class="${i==S.w?'on':''}" onclick="S.w=${i};sv();home()" aria-label="${x.n}">${wimg(x)}<span>${x.n}</span></button>`:'').join('')}</div>`);
 }
@@ -338,13 +338,13 @@ function intro(){
  <div class="lx-em a"><svg viewBox="0 0 400 400" aria-hidden="true">${rings(1)}</svg></div>
  <div class="lx-em b"><svg viewBox="0 0 400 400" aria-hidden="true">${rings(0)}</svg></div>
  <div class="lx-em"><svg viewBox="0 0 400 400" aria-hidden="true"><g stroke="#e8c775" stroke-width=".8" opacity=".5"><path d="M200 4v52M200 344v52M4 200h52M344 200h52"/><path d="M200 86v24M200 290v24M86 200h24M290 200h24"/></g><g fill="#e8c775" opacity=".8"><path d="M200 34l4 5-4 5-4-5z"/><path d="M200 356l4 5-4 5-4-5z"/><path d="M34 200l5-4 5 4-5 4z"/><path d="M356 200l5-4 5 4-5 4z"/></g></svg></div>
- <div class="lx-fr"><i></i><i></i><i></i><i></i><small>ZONE ◆ AR</small><small>AR COMBAT</small></div>
- <div class="lx-ct"><h1 class="lx-wm">ZONE</h1>
+ <div class="lx-fr"><i></i><i></i><i></i><i></i><small>BATTER---FRIEND ◆ AR</small><small>AR COMBAT</small></div>
+ <div class="lx-ct"><h1 class="lx-wm">BATTER---FRIEND</h1>
   <div class="lx-rl"><b></b><em></em><b></b></div>
   <div class="lx-tg">${esc(t('tag'))}</div>
   <div class="lx-st"><p><span>${esc(t('ld1'))}</span><span>${esc(t('ld2'))}</span><span class="la">${esc(t('ld3'))}</span></p><u><i></i></u></div></div>
  <button class="lx-go" onclick="enter()">${t('tap')}</button>
- <div class="lx-ft">© ZONE</div>
+ <div class="lx-ft">© BATTER---FRIEND</div>
  <div class="lx-bar t"></div><div class="lx-bar b"></div></div>`);
  const el=$('#lx'),go=()=>requestAnimationFrame(()=>el&&el.classList.add('go'));
  try{Promise.race([document.fonts.load('700 1em Cinzel'),new Promise(r=>setTimeout(r,900))]).then(go,go)}catch(e){go()}}
