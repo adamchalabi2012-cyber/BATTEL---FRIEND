@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>ZONE</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e0907">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 :root{--bg:#0e0907;--pn:#1b1310;--ln:#3b2d26;--gd:#f2b21c;--or:#e8892c;--tx:#f4ece6;--mu:#a8978c}
-html,body{height:100%;background:var(--bg);color:var(--tx);font:600 18px/1.35 'Barlow Condensed','Segoe UI',Tahoma,sans-serif;overflow:hidden;touch-action:manipulation}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:600 18px/1.35 'Barlow Condensed','Tajawal','Segoe UI',Tahoma,sans-serif;overflow:hidden;touch-action:manipulation}
 #app{height:100%;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 #app:before,#app:after{content:'';margin:auto}
 #app[hidden],#game[hidden]{display:none}
@@ -76,12 +78,50 @@ input[type=number],input[type=text]{font-family:inherit;color:var(--tx);backgrou
 #dk b{display:block;font-size:34px;line-height:1.1;font-style:italic}
 #dk span{font-size:20px}
 #dk[hidden]{display:none}
-#rot{display:none;position:absolute;inset:0;z-index:9;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:26px;font-style:italic;text-align:center;padding:20px}
-@media (orientation:portrait){.gm #rot{display:flex}}
+@media (orientation:portrait){body{position:fixed;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0;transform:translateY(100vh) rotate(-90deg)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+@media (orientation:landscape){.lg{grid-template-columns:repeat(3,1fr);width:min(680px,100%)}}
+@media (max-height:480px){h1{font-size:32px}#app{gap:8px}.ttl h2{font-size:22px}}
+#game.hurt #vig{background:radial-gradient(ellipse at center,#0000 30%,#e5484dcc)}
+
+body{background:radial-gradient(ellipse at 50% -10%,#3b2416 0,#130c08 55%,#0a0605 100%)}
+body:before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(115deg,#ffffff07 0 2px,#0000 2px 16px);pointer-events:none}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] .bt,html[lang=ar] .pf{font-style:normal}
+h1{font-size:54px;line-height:1.05;letter-spacing:.06em;background:linear-gradient(#ffe38f,#f2b21c 60%,#c47a0a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #f2b21c55)}
+.bt{border:0;border-radius:4px 16px 4px 16px;background:linear-gradient(#32241a,#171009);box-shadow:inset 0 0 0 1.5px #f2b21c99,0 6px 18px #0009;letter-spacing:.04em}
+.bt.pri{background:linear-gradient(#ffd866,#f2b21c 55%,#cf8a0a);color:#1a1008;box-shadow:0 0 26px #f2b21c55,inset 0 1px 0 #fff9}
+.bt.big{font-size:30px;padding:14px 30px}
+.pf{border-radius:4px 22px 4px 22px;background:linear-gradient(#2b1f17,#17100c);border-color:#f2b21c66}
+.hm{display:grid;grid-template-columns:minmax(190px,270px) 1fr;gap:28px;width:min(940px,100%);align-items:center}
+.hl{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.hl .pf{align-self:center}
+.hr{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 22px;border:1px solid #f2b21c66;border-radius:6px 30px 6px 30px;background:radial-gradient(ellipse at 28% 55%,#f2b21c30,#0000 62%),#140d0acc;box-shadow:0 0 30px #f2b21c1a}
+.stage>svg{height:min(36vh,170px);width:auto;flex:none;filter:drop-shadow(0 10px 16px #000c)}
+.sw{flex:1;display:flex;flex-direction:column;gap:7px;text-align:start;min-width:0}
+.wn{font-size:44px;font-style:italic;font-weight:800;line-height:1;color:var(--tx)}
+.st{font-size:14px}.st u{height:6px;background:#2c211c;border-radius:3px;overflow:hidden}.st u i{background:linear-gradient(90deg,var(--or),var(--gd));border-radius:3px}
+.th{display:flex;gap:8px;overflow-x:auto;padding:2px}
+.th button{flex:1 0 74px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#1b1310cc;border:1px solid var(--ln);border-radius:4px 12px 4px 12px;padding:6px 4px;color:var(--mu);font-family:inherit;font-size:14px;cursor:pointer}
+.th button.on{border-color:var(--gd);color:var(--gd);box-shadow:0 0 14px #f2b21c44}
+.th svg{width:100%;height:26px}
+@media (max-height:480px){h1{font-size:40px}.hm{gap:18px}.bt.big{font-size:24px;padding:10px 24px}.wn{font-size:34px}}
+#hand{bottom:-14%;width:min(22vw,190px);margin-left:calc(min(22vw,190px)/-2)}
+#hand svg{transform:none}
+@keyframes rc{40%{transform:translateY(14px)}}
+#fl{bottom:22%;margin-left:-60px}
+#cross{width:44px;height:44px;margin:-22px;border:0;border-radius:0;background:linear-gradient(#fff,#fff) 50% 0/2px 12px no-repeat,linear-gradient(#fff,#fff) 50% 100%/2px 12px no-repeat,linear-gradient(#fff,#fff) 0 50%/12px 2px no-repeat,linear-gradient(#fff,#fff) 100% 50%/12px 2px no-repeat;filter:drop-shadow(0 0 3px #000);transition:filter .1s}
+#cross:after{content:'';position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--gd)}
+.rb{background:radial-gradient(#ffffff26,#0000006b);box-shadow:0 0 0 6px #ffffff12,inset 0 0 22px #0009}
+#fire{border-color:var(--gd);color:var(--gd);box-shadow:0 0 0 6px #f2b21c22,0 0 28px #e8892c66,inset 0 0 22px #0009}
+#sc,#am{text-shadow:0 2px 10px #000}
+#tb i{background:linear-gradient(#fff,#f2b21c)}
+.tg{border-color:var(--gd);background:radial-gradient(#e8892c80,#0000 72%);box-shadow:0 0 18px #f2b21c99,inset 0 0 12px #e8892c66}
+.md .w{border-radius:6px 24px 6px 24px;border-color:#f2b21c66;box-shadow:0 0 40px #000}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -94,34 +134,48 @@ input[type=number],input[type=text]{font-family:inherit;color:var(--tx);backgrou
  <div id="am" class="hud"></div><div id="ab"></div>
  <button id="aim" class="rb">AIM</button><button id="rl" class="rb"></button><button id="fire" class="rb">FIRE</button>
  <div id="dk" hidden><div style="font-size:30px">🔦</div><b id="dt"></b><span id="dd"></span></div>
- <div id="rot"><div style="font-size:60px">📱</div><div id="rt"></div></div>
 </div>
 <script>
 // Gmail sign-in through Firebase Authentication (project light-wars)
 const firebaseConfig={apiKey:"AIzaSyBrygA_5L2CXigDtqYYW9tJLzDxDSwbPnU",authDomain:"light-wars.firebaseapp.com",databaseURL:"https://light-wars-default-rtdb.firebaseio.com",projectId:"light-wars",storageBucket:"light-wars.firebasestorage.app",messagingSenderId:"850293810489",appId:"1:850293810489:web:1d7aaafb8473702616b4e8",measurementId:"G-ZLH5P5CNFJ"};
-let auth=null;try{firebase.initializeApp(firebaseConfig);auth=firebase.auth()}catch(e){}
+let auth=null,db=null;try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.database()}catch(e){}
 const L=[['ar','العربية'],['en','English'],['fr','Français'],['es','Español'],['de','Deutsch'],['pt','Português'],['tr','Türkçe'],['ru','Русский'],['it','Italiano'],['zh','中文'],['ja','日本語'],['hi','हिन्दी']];
 const T={
-ar:{age:'كم عمرك؟',cont:'متابعة',under:'اللعبة للبالغين فقط (18+). لا يمكنك الدخول.',acct:'تسجيل الدخول',guest:'الدخول كضيف',perm:'الكاميرا والموقع',permd:'الكاميرا هي خلفية اللعبة، والموقع يحدد منطقتك.',enable:'تفعيل',camno:'الكاميرا محظورة. اسمح بها من إعدادات المتصفح ثم أعد المحاولة.',name:'اسم اللاعب',gal:'من المعرض',sug:'اقتراحات',save:'حفظ',chg:'تغيير حساب Gmail',out:'تسجيل الخروج',play:'العب',weap:'الأسلحة',dark:'مظلم جداً',darkd:'لا تلعب في الظلام.',rot:'أدر هاتفك أفقياً',rl:'تعمير',resume:'استئناف',quit:'خروج',pause:'إيقاف مؤقت',score:'النقاط',google:'الدخول بحساب Gmail',gerr:'تعذّر تسجيل الدخول',again:'العب مجدداً',menu:'القائمة',lang:'اللغة',prof:'الملف الشخصي'},
-en:{age:'Enter your age',cont:'Continue',under:'This game is for players 18 and over. You can’t enter.',acct:'Sign in',guest:'Play as guest',perm:'Camera & location',permd:'The camera is your game background. Location sets your region.',enable:'Enable',camno:'Camera is blocked. Allow it in your browser settings, then try again.',name:'Player name',gal:'From gallery',sug:'Suggestions',save:'Save',chg:'Change Gmail account',out:'Log out',play:'Play',weap:'Weapons',dark:'Too dark',darkd:'Don’t play in the dark.',rot:'Rotate your phone to landscape',rl:'RELOAD',resume:'Resume',quit:'Quit',pause:'Paused',score:'Score',google:'Sign in with Gmail',gerr:'Sign-in failed',again:'Play again',menu:'Menu',lang:'Language',prof:'Profile'},
-fr:{age:'Quel âge avez-vous ?',cont:'Continuer',under:'Ce jeu est réservé aux 18 ans et plus. Vous ne pouvez pas entrer.',acct:'Connexion',guest:'Jouer en invité',perm:'Caméra et position',permd:'La caméra sert de fond de jeu. La position définit votre région.',enable:'Activer',camno:'Caméra bloquée. Autorisez-la dans les réglages du navigateur, puis réessayez.',name:'Pseudo',gal:'Depuis la galerie',sug:'Suggestions',save:'Enregistrer',chg:'Changer de compte Gmail',out:'Se déconnecter',play:'Jouer',weap:'Armes',dark:'Trop sombre',darkd:'Ne jouez pas dans le noir.',rot:'Tournez votre téléphone en paysage',rl:'RECHARGER',resume:'Reprendre',quit:'Quitter',pause:'Pause',score:'Score',google:'Se connecter avec Gmail',gerr:'Échec de la connexion',again:'Rejouer',menu:'Menu',lang:'Langue',prof:'Profil'}};
+ar:{age:'كم عمرك؟',cont:'متابعة',under:'اللعبة للبالغين فقط (18+). لا يمكنك الدخول.',acct:'تسجيل الدخول',guest:'الدخول كضيف',perm:'الكاميرا والموقع',permd:'الكاميرا هي خلفية اللعبة، والموقع يحدد منطقتك.',enable:'تفعيل',camno:'الكاميرا محظورة. اسمح بها من إعدادات المتصفح ثم أعد المحاولة.',name:'اسم اللاعب',gal:'من المعرض',sug:'اقتراحات',save:'حفظ',chg:'تغيير حساب Gmail',out:'تسجيل الخروج',play:'العب',weap:'الأسلحة',dark:'مظلم جداً',darkd:'لا تلعب في الظلام.',rot:'أدر هاتفك أفقياً',rl:'تعمير',resume:'استئناف',quit:'خروج',pause:'إيقاف مؤقت',score:'النقاط',google:'الدخول بحساب Gmail',gerr:'تعذّر تسجيل الدخول',again:'العب مجدداً',menu:'القائمة',lang:'اللغة',prof:'الملف الشخصي',room:'الغرفة',mk:'إنشاء غرفة',jn:'دخول بالكود',start:'ابدأ المبارزة',wait:'بانتظار صديقك… شاركه الكود',wait2:'بانتظار أن يبدأ صاحب الغرفة…',norm:'الغرفة غير موجودة أو بدأت',full:'الغرفة ممتلئة',win:'فزت!',lose:'خسرت',rerr:'تعذّر الاتصال بالخادم',close:'إغلاق'},
+en:{age:'Enter your age',cont:'Continue',under:'This game is for players 18 and over. You can’t enter.',acct:'Sign in',guest:'Play as guest',perm:'Camera & location',permd:'The camera is your game background. Location sets your region.',enable:'Enable',camno:'Camera is blocked. Allow it in your browser settings, then try again.',name:'Player name',gal:'From gallery',sug:'Suggestions',save:'Save',chg:'Change Gmail account',out:'Log out',play:'Play',weap:'Weapons',dark:'Too dark',darkd:'Don’t play in the dark.',rot:'Rotate your phone to landscape',rl:'RELOAD',resume:'Resume',quit:'Quit',pause:'Paused',score:'Score',google:'Sign in with Gmail',gerr:'Sign-in failed',again:'Play again',menu:'Menu',lang:'Language',prof:'Profile',room:'Room',mk:'Create room',jn:'Join with code',start:'Start duel',wait:'Waiting for your friend… share the code',wait2:'Waiting for the host to start…',norm:'Room not found or already started',full:'Room is full',win:'You win!',lose:'You lost',rerr:'Can’t reach the server',close:'Close'},
+fr:{age:'Quel âge avez-vous ?',cont:'Continuer',under:'Ce jeu est réservé aux 18 ans et plus. Vous ne pouvez pas entrer.',acct:'Connexion',guest:'Jouer en invité',perm:'Caméra et position',permd:'La caméra sert de fond de jeu. La position définit votre région.',enable:'Activer',camno:'Caméra bloquée. Autorisez-la dans les réglages du navigateur, puis réessayez.',name:'Pseudo',gal:'Depuis la galerie',sug:'Suggestions',save:'Enregistrer',chg:'Changer de compte Gmail',out:'Se déconnecter',play:'Jouer',weap:'Armes',dark:'Trop sombre',darkd:'Ne jouez pas dans le noir.',rot:'Tournez votre téléphone en paysage',rl:'RECHARGER',resume:'Reprendre',quit:'Quitter',pause:'Pause',score:'Score',google:'Se connecter avec Gmail',gerr:'Échec de la connexion',again:'Rejouer',menu:'Menu',lang:'Langue',prof:'Profil',room:'Salle',mk:'Créer une salle',jn:'Rejoindre avec un code',start:'Lancer le duel',wait:'En attente de votre ami… partagez le code',wait2:'En attente du lancement par l’hôte…',norm:'Salle introuvable ou déjà lancée',full:'Salle pleine',win:'Victoire !',lose:'Défaite',rerr:'Serveur injoignable',close:'Fermer'}};
 // d=damage m=magazine r=ms between shots rl=reload ms a=auto; p=silhouette path (replace with real images via the img field)
 const W=[
-{n:'P17',d:34,m:17,r:280,rl:1300,p:'M12 8h64v10H58l-4 5v14H38V23l-4-5H12z'},
-{n:'R6',d:70,m:6,r:600,rl:1800,p:'M10 10h62v8H58v6h-6l-2 14H36l2-14h-4v-6H10z'},
-{n:'VX9',d:18,m:32,r:90,rl:1600,a:1,p:'M6 12h74v8H64v6H54v12H38V26H26l-6 10H10l4-10v-6H6z'},
-{n:'AR-X',d:28,m:30,r:120,rl:2000,a:1,p:'M2 14h112v7H92v5H64v5H54v12H38V31H24l-10 8H4l6-12V21H2z'},
-{n:'S12',d:90,m:8,r:800,rl:2400,p:'M2 16h116v6H80v4H60v4H54v10H38V30H20l-10 8H2z'},
-{n:'SR-50',d:100,m:5,r:1100,rl:2600,p:'M2 18h116v4H92v6H62v4H54v10H38V32H22l-10 8H2zM30 10h28v5H30z'}];
+{n:'P17',d:34,m:17,r:280,rl:1300,c:'#e8892c',v:[22,12,44],p:'M12 8h64v10H58l-4 5v14H38V23l-4-5H12z'},
+{n:'R6',d:70,m:6,r:600,rl:1800,c:'#f2b21c',v:[18,9,40],p:'M10 10h62v8H58v6h-6l-2 14H36l2-14h-4v-6H10z'},
+{n:'VX9',d:18,m:32,r:90,rl:1600,a:1,c:'#e8892c',v:[26,8,30],p:'M6 12h74v8H64v6H54v12H38V26H26l-6 10H10l4-10v-6H6z'},
+{n:'AR-X',d:28,m:30,r:120,rl:2000,a:1,c:'#e5484d',v:[24,9,16],p:'M2 14h112v7H92v5H64v5H54v12H38V31H24l-10 8H4l6-12V21H2z'},
+{n:'S12',d:90,m:8,r:800,rl:2400,c:'#f2b21c',v:[32,16,30],p:'M2 16h116v6H80v4H60v4H54v10H38V30H20l-10 8H2z'},
+{n:'SR-50',d:100,m:5,r:1100,rl:2600,c:'#e8892c',sc:1,v:[16,6,10],p:'M2 18h118v4H92v6H62v4H54v10H38V32H22l-10 8H2zM30 10h28v5H30z'}];
 const EM=['🦅','🐺','🦂','🐍','🦁','🦈','🐉','💀'];
 const $=s=>document.querySelector(s);
+const VW=()=>Math.max(innerWidth,innerHeight),VH=()=>Math.min(innerWidth,innerHeight);
 let S={};try{S=JSON.parse(localStorage.z||'{}')}catch(e){}
-const sv=()=>{try{localStorage.z=JSON.stringify(S)}catch(e){}};
+const CP=location.pathname.replace(/[^/]*$/,'');
+if(!S.lang){try{const m=document.cookie.match(/(?:^|; )zs=([^;]*)/);if(m)S=JSON.parse(decodeURIComponent(m[1]))}catch(e){}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const sv=()=>{try{localStorage.z=JSON.stringify(S)}catch(e){}
+ try{const c={...S};if(c.user&&c.user.av&&c.user.av.img&&c.user.av.img.startsWith('data:'))c.user={...c.user,av:{e:'🦅'}};const j=encodeURIComponent(JSON.stringify(c));if(j.length<3600)document.cookie='zs='+j+';max-age=31536000;path='+CP+';SameSite=Lax'}catch(e){}};
 const t=k=>(T[S.lang]||T.en)[k]||T.en[k]||k;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const app=h=>$('#app').innerHTML=h;
 const av=(u,c='')=>u.av&&u.av.img?`<img class="av ${c}" src="${u.av.img}" referrerpolicy="no-referrer" alt="">`:`<div class="av ${c}">${(u.av&&u.av.e)||'🦅'}</div>`;
-const ws=w=>`<svg viewBox="0 0 120 44"><path d="${w.p}"/></svg>`;
+const ws=w=>`<svg viewBox="0 0 120 44"><defs><linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e9dd"/><stop offset="1" stop-color="#8b7b6e"/></linearGradient></defs><path d="${w.p}" fill="url(#wf)" stroke="#0009" stroke-width=".8"/></svg>`;
+const hv=(w,u)=>{const [bw,tw,tp]=w.v,x=100,a='gs'+u,b='gl'+u,m='gm'+u;return `<svg viewBox="0 0 200 200"><defs><linearGradient id="${a}" x1="0" x2="1"><stop offset="0" stop-color="#17171a"/><stop offset=".5" stop-color="#3b3b41"/><stop offset="1" stop-color="#151518"/></linearGradient><linearGradient id="${b}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#303034"/><stop offset="1" stop-color="#0e0e10"/></linearGradient><radialGradient id="${m}"><stop offset="0" stop-color="#f0d58a"/><stop offset="1" stop-color="#7a5d1f"/></radialGradient></defs>
+<polygon points="${x-bw},150 ${x+bw},150 ${x+tw},${tp} ${x-tw},${tp}" fill="url(#${a})" stroke="#666" stroke-width="1.5"/>
+<polygon points="${x-bw*.28},150 ${x+bw*.28},150 ${x+tw*.28},${tp} ${x-tw*.28},${tp}" fill="#ffffff1c"/>
+<rect x="${x-tw*.3}" y="${tp-12}" width="${tw*.6}" height="14" rx="2" fill="${w.c}"/>
+<rect x="${x-bw+3}" y="130" width="11" height="22" fill="#0b0b0c" stroke="#666"/><rect x="${x+bw-14}" y="130" width="11" height="22" fill="#0b0b0c" stroke="#666"/>
+${w.sc?`<rect x="85" y="64" width="30" height="64" rx="9" fill="#111114" stroke="#777"/><circle cx="100" cy="66" r="13" fill="#0a1c26" stroke="#9bd"/>`:''}
+<rect x="${x-bw-8}" y="150" width="${2*bw+16}" height="52" rx="8" fill="url(#${b})" stroke="#444"/>
+<path d="M44 204 C40 150 56 124 82 124 L90 152 L88 204Z" fill="url(#${b})" stroke="#555"/>
+<path d="M156 204 C160 150 144 124 118 124 L110 152 L112 204Z" fill="url(#${b})" stroke="#555"/>
+<ellipse cx="70" cy="136" rx="14" ry="8" fill="url(#${m})" stroke="#4a3810"/><ellipse cx="130" cy="136" rx="14" ry="8" fill="url(#${m})" stroke="#4a3810"/></svg>`};
 
 function route(){
  document.documentElement.lang=S.lang||'en';document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
@@ -155,11 +209,10 @@ async function perm(){
  if(ok){S.perm=1;sv();route()}else $('#pe').textContent=t('camno');
 }
 function home(){
- const u=S.user;S.w=S.w||0;
- app(`<button class="pf" onclick="prof()">${av(u)}<b>${esc(u.name)}</b></button>
- <div class="ttl"><h2>${t('weap')}</h2></div>
- <div class="wl">${W.map((w,i)=>`<div class="wc ${i==S.w?'on':''}" onclick="S.w=${i};sv();home()">${ws(w)}<b>${w.n}</b><div class="st">DMG<u><i style="width:${w.d}%"></i></u></div><div class="st">MAG<u><i style="width:${w.m/32*100}%"></i></u></div></div>`).join('')}</div>
- <button class="bt pri" onclick="play()">${t('play')}</button>`);
+ const u=S.user,w=W[S.w=S.w||0],bar=(l,v)=>`<div class="st">${l}<u><i style="width:${Math.round(v)}%"></i></u></div>`;
+ app(`<div class="hm"><div class="hl"><h1>ZONE</h1><button class="pf" onclick="prof()">${av(u)}<b>${esc(u.name)}</b></button><button class="bt pri big" onclick="play()">${t('play')}</button><button class="bt" onclick="roomUI()">${t('room')}</button></div>
+ <div class="hr"><div class="stage">${hv(w,'s')}<div class="sw"><div class="wn">${w.n}</div>${bar('DMG',w.d)}${bar('MAG',w.m/32*100)}${bar('ROF',Math.min(100,60000/w.r/7))}</div></div>
+ <div class="th">${W.map((x,i)=>`<button class="${i==S.w?'on':''}" onclick="S.w=${i};sv();home()" aria-label="${x.n}">${ws(x)}<span>${x.n}</span></button>`).join('')}</div></div></div>`);
 }
 let tmp;
 function prof(keep){
@@ -183,30 +236,36 @@ function chg(){$('.md').remove();acct()}
 function out(){S.user=null;sv();try{auth&&auth.signOut()}catch(e){}$('.md').remove();route()}
 
 // ---------- Game ----------
+function lockLand(){const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(()=>screen.orientation.lock('landscape')).catch(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}})}
+document.addEventListener('click',()=>{if(!document.fullscreenElement)lockLand()});
 let G=null,AC;
 const cam=$('#cam'),tg=$('#tg'),hand=$('#hand');
 function snd(){try{AC=AC||new AudioContext();const n=AC.sampleRate*.12,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start()}catch(e){}}
-async function play(){
+async function play(duel){
  const w=W[S.w||0];
  try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}
  $('#app').hidden=true;$('#game').hidden=false;document.body.classList.add('gm');
- G={w,a:w.m,sc:0,t:60,o:[0,0],aim:0,tg:[],n:0,last:0};
- hand.innerHTML=`<svg viewBox="0 -4 120 72"><path d="${w.p}" fill="#141414" stroke="#7a6a5a"/><path d="M30 28h34c7 0 11 7 9 16l-4 24H22l-3-26c0-8 4-14 11-14z" fill="#1d1d1f" stroke="#555"/><ellipse cx="42" cy="34" rx="8" ry="5" fill="#b8913c"/></svg>`;
- $('#rt').textContent=t('rot');$('#rl').textContent=t('rl');$('#dt').textContent=t('dark');$('#dd').textContent=t('darkd');
+ G={w,a:w.m,sc:0,t:60,o:[0,0],aim:0,tg:[],n:0,last:0,duel:!!duel};
+ hand.innerHTML=hv(w,'g');
+ $('#rl').textContent=t('rl');$('#dt').textContent=t('dark');$('#dd').textContent=t('darkd');
  $('#aim').classList.remove('on');tg.innerHTML='';lay();hud();ammo();
  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(s=>{if(!G){s.getTracks().forEach(x=>x.stop());return}G.s=s;cam.srcObject=s}).catch(()=>{});
  G.tk=setInterval(tick,100);
+ if(duel)loadDet().catch(()=>{});
 }
-function hud(){$('#sc').textContent=G.sc;$('#tb i').style.height=Math.max(0,G.t/60*100)+'%'}
+function hud(){
+ if(G.duel){const v=R&&R.v,me=v&&v.p&&v.p[R.id],op=v&&v.p&&Object.entries(v.p).find(([q])=>q!==R.id);$('#sc').textContent=op?op[1].n+' '+op[1].hp:'';$('#tb i').style.height=(me?me.hp:100)+'%';return}
+ $('#sc').textContent=G.sc;$('#tb i').style.height=Math.max(0,G.t/60*100)+'%'}
 function ammo(){$('#am').innerHTML=`${G.a}<small>/${G.w.m}</small>`;$('#ab').innerHTML=Array.from({length:G.w.m},(_,i)=>`<i class="${i<G.a?'on':''}"></i>`).join('')}
 function lay(){tg.style.transform=`translate(${G.o[0]}px,${G.o[1]}px) scale(${G.aim?1.6:1})`}
-function spawn(){const e=document.createElement('div');e.className='tg';e.style.left=(innerWidth*(.2+Math.random()*.6)-G.o[0])+'px';e.style.top=(innerHeight*(.25+Math.random()*.4)-G.o[1])+'px';tg.appendChild(e);G.tg.push({e,h:100,d:Date.now()+4500})}
+function spawn(){const e=document.createElement('div');e.className='tg';e.style.left=(VW()*(.2+Math.random()*.6)-G.o[0])+'px';e.style.top=(VH()*(.25+Math.random()*.4)-G.o[1])+'px';tg.appendChild(e);G.tg.push({e,h:100,d:Date.now()+4500})}
 function tick(){
  if(!G||G.pz)return;
- G.t-=.1;hud();if(G.t<=0)return fin();
- G.n++;if(G.n%10==0&&G.tg.length<4)spawn();
+ if(!G.duel){G.t-=.1;if(G.t<=0)return fin()}hud();
+ G.n++;if(!G.duel&&G.n%10==0&&G.tg.length<4)spawn();
  G.tg=G.tg.filter(x=>{if(Date.now()>x.d){x.e.remove();return 0}return 1});
  if(G.n%6==0)dark();
+ if(G.duel&&det&&!G.bz&&G.n%4==0&&cam.videoWidth){G.bz=1;det.detect(cam,4).then(r=>{if(G){G.dp=r.filter(x=>x.class==='person'&&x.score>.5);G.dt=Date.now()}}).catch(()=>{}).finally(()=>{if(G)G.bz=0})}
 }
 function dark(){
  if(!cam.videoWidth){$('#dk').hidden=true;return}
@@ -222,6 +281,7 @@ function shoot(){
  ammo();hit();if(!G.a)setTimeout(reload,250);
 }
 function hit(){
+ if(G.duel)return duelHit();
  const cx=innerWidth/2,cy=innerHeight/2;let b=null,bd=1e9;
  G.tg.forEach(x=>{const r=x.e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-cx,r.top+r.height/2-cy);if(d<r.width/2&&d<bd){b=x;bd=d}});
  if(!b)return;b.h-=G.w.d;
@@ -231,7 +291,7 @@ function reload(){if(!G||G.rl||G.a==G.w.m)return;G.rl=1;$('#rl').classList.add('
 function stopG(){
  clearInterval(G.tk);clearInterval(G.iv);if(G.s)G.s.getTracks().forEach(x=>x.stop());cam.srcObject=null;tg.innerHTML='';
  $('#game').hidden=true;$('#app').hidden=false;document.body.classList.remove('gm');
- if(document.fullscreenElement)document.exitFullscreen();try{screen.orientation.unlock()}catch(e){}
+  if(G.duel)leave();
  G=null;
 }
 function modal(h){const m=$('.md');if(m)m.remove();const d=document.createElement('div');d.className='md';d.innerHTML=`<div class="w">${h}</div>`;document.body.appendChild(d)}
@@ -247,9 +307,73 @@ fb.onpointerdown=e=>{e.preventDefault();if(!G)return;shoot();if(G.w.a){clearInte
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>fb.addEventListener(ev,()=>{if(G)clearInterval(G.iv)}));
 const vw=$('#view');let dr=null;
 vw.onpointerdown=e=>{dr=[e.clientX,e.clientY];vw.setPointerCapture(e.pointerId)};
-vw.onpointermove=e=>{if(!dr||!G)return;G.o[0]=Math.max(-320,Math.min(320,G.o[0]+e.clientX-dr[0]));G.o[1]=Math.max(-200,Math.min(200,G.o[1]+e.clientY-dr[1]));dr=[e.clientX,e.clientY];lay()};
+vw.onpointermove=e=>{if(!dr||!G)return;let dx=e.clientX-dr[0],dy=e.clientY-dr[1];if(innerHeight>innerWidth){const q=dx;dx=-dy;dy=q}G.o[0]=Math.max(-320,Math.min(320,G.o[0]+dx));G.o[1]=Math.max(-200,Math.min(200,G.o[1]+dy));dr=[e.clientX,e.clientY];lay()};
 vw.onpointerup=vw.onpointercancel=()=>dr=null;
-route();
+// ---------- Rooms: duel against a friend (camera + person detection) ----------
+let R=null,det=null;
+function loadDet(){
+ if(det)return Promise.resolve(det);
+ const ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e)});
+ return ld('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js').then(()=>ld('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js')).then(()=>cocoSsd.load({base:'lite_mobilenet_v2'})).then(d=>det=d);
+}
+function roomUI(){modal(`<div class="ttl"><h2>${t('room')}</h2></div><button class="bt pri" onclick="mk()">${t('mk')}</button><input id="rc" type="text" maxlength="4" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:.3em"><button class="bt" onclick="jn()">${t('jn')}</button><p class="err" id="re"></p><button class="bt" onclick="$('.md').remove()">${t('close')}</button>`)}
+const rid=()=>S.pid||(S.pid=Math.random().toString(36).slice(2,8));
+async function mk(){
+ if(!db)return $('#re').textContent=t('rerr');
+ const c=Math.random().toString(36).slice(2,6).toUpperCase(),id=rid();
+ try{await db.ref('rooms/'+c).set({s:'lobby',h:id,p:{[id]:{n:S.user.name,hp:100}},c:Date.now()});watch(c,id)}catch(e){$('#re').textContent=t('rerr')+' ('+(e.code||'')+')'}
+}
+async function jn(){
+ if(!db)return $('#re').textContent=t('rerr');
+ const c=$('#rc').value.trim().toUpperCase(),id=rid();if(c.length<4)return;
+ try{
+  const v=(await db.ref('rooms/'+c).once('value')).val();
+  if(!v||v.s!=='lobby')return $('#re').textContent=t('norm');
+  if(Object.keys(v.p||{}).filter(k=>k!==id).length>=1)return $('#re').textContent=t('full');
+  await db.ref('rooms/'+c+'/p/'+id).set({n:S.user.name,hp:100});watch(c,id);
+ }catch(e){$('#re').textContent=t('rerr')+' ('+(e.code||'')+')'}
+}
+function watch(c,id){
+ if(R)R.ref.off();
+ const ref=db.ref('rooms/'+c);R={c,id,ref};
+ ref.on('value',sn=>{
+  const v=sn.val();
+  if(!v){if(G)stopG();leave();if(!G)home();return}
+  R.v=v;
+  if(v.s==='lobby'&&!G)lobby(v);
+  if(v.s==='play'&&!G&&!R.pl){R.pl=1;$('.md')&&$('.md').remove();play(true)}
+  if(G&&G.duel)duelSync(v);
+ });
+}
+function lobby(v){const ps=Object.values(v.p||{});modal(`<div class="ttl"><h2>${t('room')}</h2></div><h1 style="letter-spacing:.2em">${R.c}</h1><p>${ps.map(p=>esc(p.n)).join(' ⚔ ')}</p>${v.h===R.id?(ps.length>1?`<button class="bt pri" onclick="go()">${t('start')}</button>`:`<p class="mu">${t('wait')}</p>`):`<p class="mu">${t('wait2')}</p>`}<button class="bt" onclick="leave()">${t('quit')}</button>`)}
+function go(){const u={s:'play'};Object.keys(R.v.p).forEach(k=>u['p/'+k+'/hp']=100);R.ref.update(u)}
+function leave(){
+ if(!R)return;const r=R;R=null;r.ref.off();
+ if(r.v&&r.v.h===r.id)r.ref.remove();else r.ref.child('p/'+r.id).remove();
+ const m=$('.md');if(m)m.remove();
+}
+function duelHit(){
+ if(!R||!R.v||R.v.s!=='play'||Date.now()-(G.dt||0)>1500)return;
+ const sw=VW(),sh=VH(),vw=cam.videoWidth,vh=cam.videoHeight,k=Math.max(sw/vw,sh/vh),ox=(sw-vw*k)/2,oy=(sh-vh*k)/2,pad=G.aim?30:10;
+ const ok=(G.dp||[]).some(x=>{const [bx,by,bw,bh]=x.bbox,l=bx*k+ox-pad,tp=by*k+oy-pad;return sw/2>=l&&sw/2<=l+bw*k+2*pad&&sh/2>=tp&&sh/2<=tp+bh*k+2*pad});
+ if(!ok)return;
+ const op=Object.keys(R.v.p).find(q=>q!==R.id);if(!op)return;
+ R.ref.child('p/'+op+'/hp').transaction(h=>h==null?h:Math.max(0,h-G.w.d));
+ const c=$('#cross');c.style.filter='drop-shadow(0 0 8px #f2b21c) brightness(1.7)';setTimeout(()=>c.style.filter='',160);
+}
+function duelSync(v){
+ hud();const me=v.p&&v.p[R.id];
+ if(me){if(G.lh!=null&&me.hp<G.lh){navigator.vibrate&&navigator.vibrate(150);const g=$('#game');g.classList.add('hurt');setTimeout(()=>g.classList.remove('hurt'),220)}G.lh=me.hp}
+ if(v.s==='play'&&me&&me.hp<=0)R.ref.update({s:'end',w:Object.keys(v.p).find(q=>q!==R.id)});
+ if(v.s==='end'&&!G.ended){G.ended=1;G.pz=1;modal(`<h1>${v.w===R.id?t('win'):t('lose')}</h1><button class="bt pri" onclick="endRoom()">${t('menu')}</button>`)}
+}
+function endRoom(){$('.md').remove();stopG();home()}
+function boot(){
+ if(S.user||!auth)return route();
+ let d=0;const f=()=>{if(!d){d=1;route()}};setTimeout(f,1500);
+ auth.onAuthStateChanged(u=>{if(u&&!S.user&&u.email){S.user={name:(u.displayName||'Player').split(' ')[0].slice(0,16),email:u.email,av:{img:u.photoURL}};sv();if(d)route()}f()});
+}
+boot();
 </script>
 </body>
 </html>
