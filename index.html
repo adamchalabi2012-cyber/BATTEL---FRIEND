@@ -436,7 +436,7 @@ function home(){
  if(!own(S.w||0))S.w=0;
  const u=S.user,w=W[S.w=S.w||0],bar=(l,v)=>`<div class="st">${l}<u><i style="width:${Math.round(v)}%"></i></u></div>`;
  app(`<div class="top"><button class="pf" onclick="prof()">${av(u)}<b>${esc(u.name)}</b></button><span class="sp"></span><div class="chip">🪙 ${S.c}</div><button class="ib" onclick="sett()" aria-label="${t('set')}">⚙</button></div>
- <div class="mn"><div class="act"><h1>BATTER---FRIEND</h1><button class="bt pri big" onclick="play()">${t('play')}</button><div class="row"><button class="bt tile" onclick="shop()"><span>🛒</span>${t('shop')}</button><button class="bt tile" onclick="roomUI()"><span>👥</span>${t('room')}</button></div></div>
+ <div class="mn"><div class="act"><h1>BATTER---FRIEND</h1><button class="bt pri big" onclick="modes()">${t('play')}</button><div class="row"><button class="bt tile" onclick="shop()" style="width:100%"><span>🛒</span>${t('shop')}</button></div></div>
  <div class="stage">${wimg(w)}<div class="sw"><div class="wn">${w.n}</div>${bar('DMG',Math.min(100,w.d/6))}${bar('MAG',Math.min(100,w.m))}${bar('ROF',Math.min(100,60000/w.r/7))}</div></div></div>
  <div class="th">${W.map((x,i)=>own(i)?`<button class="${i==S.w?'on':''}" onclick="S.w=${i};sv();home()" aria-label="${x.n}">${wimg(x)}<span>${x.n}</span></button>`:'').join('')}</div>`);
 }
@@ -640,7 +640,7 @@ function spawnD(){
 }
 function boom(p,s=1){const m=new THREE.Mesh(new THREE.SphereGeometry(.35*s,10,8),new THREE.MeshBasicMaterial({color:0xff8a20,transparent:true,opacity:1}));m.position.copy(p);GL.sc.add(m);GL.fx.push({m,t:.4,bm:1});snd(.45,1.3)}
 function trc(a){const b=new THREE.Vector3(0,-.1,0),m=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1,5),new THREE.MeshBasicMaterial({color:0xff4020}));m.scale.y=a.distanceTo(b);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());GL.sc.add(m);GL.fx.push({m,t:.12})}
-function hurtP(d){G.hp=Math.max(0,G.hp-d);const g=$('#game');g.classList.add('hurt');setTimeout(()=>g.classList.remove('hurt'),240);vib(d>30?[200,50,200]:90);snd(.18,.9);hud();if(!G.hp)fin()}
+function hurtP(d){G.hp=Math.max(0,G.hp-d);G.ht=Date.now();const g=$('#game');g.classList.add('hurt');setTimeout(()=>g.classList.remove('hurt'),240);vib(d>30?[200,50,200]:90);snd(.18,.9);hud();if(!G.hp)fin()}
 function kill(b){GL.sc.remove(b.m);G.dr=G.dr.filter(x=>x!==b);boom(b.m.position,b.T.sz);G.k++;G.c+=b.T.rw;S.c+=b.T.rw;sv();G.wv=1+Math.floor(G.k/6);hud();vib(40)}
 function updD(o,dt,t){
  const m=o.m,T=o.T,p=m.position;
@@ -688,7 +688,7 @@ function hud(){
 function ammo(){$('#am').innerHTML=`${G.a}<small>/${G.w.m}</small>`;$('#ab').innerHTML=Array.from({length:G.w.m},(_,i)=>`<i class="${i<G.a?'on':''}"></i>`).join('')}
 function tick(){
  if(!G||G.pz)return;
- hud();G.n++;
+ hud();G.n++;regen();
  if(G.n%6==0)dark();
  if(G.duel&&det&&!G.bz&&G.n%4==0&&cam.videoWidth){G.bz=1;det.detect(cam,4).then(r=>{if(G){G.dp=r.filter(x=>x.class==='person'&&x.score>.5);G.dt=Date.now()}}).catch(()=>{}).finally(()=>{if(G)G.bz=0})}
 }
@@ -706,11 +706,11 @@ function shoot(){
 }
 function hit(){
  if(G.duel)return duelHit();
- const o=GL.cam.position,d=GL.cam.getWorldDirection(V);let b=null,bt=1e9;
- G.dr.forEach(x=>{tmp3.copy(x.m.position).sub(o);const t=tmp3.dot(d);if(t<=0||t>bt)return;if(tmp3.addScaledVector(d,-t).length()<x.R+t*.012){b=x;bt=t}});
+ const o=GL.cam.position,d=GL.cam.getWorldDirection(V);let b=null,bt=1e9,rz=1;
+ G.dr.forEach(x=>{tmp3.copy(x.m.position).sub(o);const t=tmp3.dot(d);if(t<=0||t>bt)return;const pd=tmp3.addScaledVector(d,-t).length(),lm=x.R+t*.012;if(pd<lm){b=x;bt=t;rz=pd/lm}});
  if(!b)return;
  const c=$('#cross');c.style.filter='drop-shadow(0 0 8px #b08d4a) brightness(1.7)';setTimeout(()=>c.style.filter='',120);
- b.hp-=G.w.d;b.hf=performance.now()+120;if(b.hp<=0)kill(b);
+ const m=rz<.35?2:rz<.7?1:.5,dm=Math.round(G.w.d*m);b.hp-=dm;showDmg(dm,m);b.hf=performance.now()+120;if(b.hp<=0)kill(b);
 }
 function reload(){if(!G||G.rl||G.a==G.w.m)return;G.rl=1;G.rs=performance.now();$('#rl').classList.add('on');setTimeout(()=>{if(!G)return;G.a=G.w.m;G.rl=0;$('#rl').classList.remove('on');ammo()},G.w.rl)}
 function stopG(){
@@ -787,15 +787,15 @@ function leave(){
 function duelHit(){
  if(!R||!R.v||R.v.s!=='play'||Date.now()-(G.dt||0)>1500)return;
  const sw=VW(),sh=VH(),vw=cam.videoWidth,vh=cam.videoHeight,k=Math.max(sw/vw,sh/vh),ox=(sw-vw*k)/2,oy=(sh-vh*k)/2,pad=G.aim?30:10;
- const ok=(G.dp||[]).some(x=>{const [bx,by,bw,bh]=x.bbox,l=bx*k+ox-pad,tp=by*k+oy-pad;return sw/2>=l&&sw/2<=l+bw*k+2*pad&&sh/2>=tp&&sh/2<=tp+bh*k+2*pad});
+ let ry=.5;const ok=(G.dp||[]).some(x=>{const [bx,by,bw,bh]=x.bbox,l=bx*k+ox-pad,tp=by*k+oy-pad;if(sw/2>=l&&sw/2<=l+bw*k+2*pad&&sh/2>=tp&&sh/2<=tp+bh*k+2*pad){ry=(sh/2-tp)/(bh*k+2*pad);return 1}});
  if(!ok)return;
  const op=Object.keys(R.v.p).find(q=>q!==R.id);if(!op)return;
- R.ref.child('p/'+op+'/hp').transaction(h=>h==null?h:Math.max(0,h-G.w.d));
+ const m=ry<.3?2:ry<.7?1:.5,dm=Math.round(G.w.d*m);R.ref.child('p/'+op+'/hp').transaction(h=>h==null?h:Math.max(0,h-dm));showDmg(dm,m,'%');
  const c=$('#cross');c.style.filter='drop-shadow(0 0 8px #b08d4a) brightness(1.7)';setTimeout(()=>c.style.filter='',160);
 }
 function duelSync(v){
  hud();const me=v.p&&v.p[R.id];
- if(me){if(G.lh!=null&&me.hp<G.lh){navigator.vibrate&&navigator.vibrate(150);const g=$('#game');g.classList.add('hurt');setTimeout(()=>g.classList.remove('hurt'),220)}G.lh=me.hp}
+ if(me){if(G.lh!=null&&me.hp<G.lh){G.ht=Date.now();navigator.vibrate&&navigator.vibrate(150);const g=$('#game');g.classList.add('hurt');setTimeout(()=>g.classList.remove('hurt'),220)}G.lh=me.hp}
  if(v.s==='play'&&me&&me.hp<=0)R.ref.update({s:'end',w:Object.keys(v.p).find(q=>q!==R.id)});
  if(v.s==='end'&&!G.ended){G.ended=1;G.pz=1;modal(`<h1>${v.w===R.id?t('win'):t('lose')}</h1><button class="bt pri" onclick="endRoom()">${t('menu')}</button>`)}
 }
@@ -806,6 +806,91 @@ function boot(){
  auth.onAuthStateChanged(u=>{if(u&&!S.user&&u.email){S.user={name:(u.displayName||'Player').split(' ')[0].slice(0,16),email:u.email,av:{img:u.photoURL}};sv();if(d)route()}f()});
 }
 boot();
+</script>
+<style>
+.mlist{display:grid;gap:10px;width:min(440px,100%)}
+.mcard{display:flex;align-items:center;gap:14px;font-family:inherit;color:var(--tx);background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:start;font-size:20px;width:100%}
+.mcard span{font-size:30px}
+.mcard small{display:block;color:var(--mu);font-size:14px;font-weight:500}
+.mcard:active{transform:scale(.98)}
+.code{width:min(440px,100%);background:var(--pn);border:1px solid var(--gd);border-radius:14px;padding:8px 16px}
+.code small{color:var(--mu);font-size:15px}
+.code h1{font-size:40px;letter-spacing:.3em;color:var(--gd)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(440px,100%)}
+.sl{display:grid;gap:6px;justify-items:center;align-content:center;min-height:160px;padding:14px 8px;background:var(--pn);border:1px dashed var(--ln);border-radius:14px}
+.sl.on{border:2px solid var(--gd)}
+.sl span{color:var(--mu);font-size:14px}
+.slp{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:var(--gd);border:1px dashed var(--gd)}
+.slp2{transform:scale(.9)}
+.dmg{position:fixed;transform:translate(-50%,-50%);font:800 30px 'IBM Plex Sans Arabic',sans-serif;text-shadow:0 2px 6px #000;pointer-events:none;z-index:60;animation:dmgup .9s ease-out forwards;text-align:center;direction:ltr}
+.dmg small{display:block;font-size:13px;font-weight:600}
+@keyframes dmgup{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-70px}}
+</style>
+<script>
+const bi=(a,e)=>S.lang==='ar'?a:e;
+function showDmg(v,m,u=''){
+ const d=document.createElement('div');d.className='dmg';
+ d.style.color=m>1?'#ffd36b':m<1?'#9aa3b5':'#ffffff';
+ d.innerHTML='-'+v+u+'<small>'+(m>1?bi('رأس','Head'):m<1?bi('طرف','Limb'):bi('جسم','Body'))+'</small>';
+ d.style.left=(innerWidth/2+(Math.random()*80-40))+'px';d.style.top=(innerHeight*.42)+'px';
+ const g=$('#game');if(g)g.appendChild(d);setTimeout(()=>d.remove(),900);
+}
+function regen(){
+ if(!G||G.over||G.pz)return;
+ if(Date.now()-(G.ht||0)<4000||Date.now()-(G.rg||0)<500)return;
+ G.rg=Date.now();
+ if(G.duel){const me=R&&R.v&&R.v.s==='play'&&R.v.p&&R.v.p[R.id];if(me&&me.hp<100)R.ref.child('p/'+R.id+'/hp').transaction(h=>h==null?h:Math.min(100,h+1))}
+ else if(G.hp<100){G.hp=Math.min(100,G.hp+1);hud()}
+}
+function modes(){
+ modal(`<div class="ttl"><h2>${bi('اختر نوع اللعب','Choose a mode')}</h2></div>
+ <div class="mlist">
+ <button class="mcard" onclick="$('.md').remove();play()"><span>🤖</span><div><b>${bi('ضد الدرون','vs Drones')}</b><small>${bi('اصمد أمام الطائرات واقضِ عليها','Survive and destroy the drones')}</small></div></button>
+ <button class="mcard" onclick="friendM()"><span>🎯</span><div><b>${bi('ضد صديق','vs Friend')}</b><small>${bi('أنشئ غرفة أو ادخل بالكود','Create a room or join with a code')}</small></div></button>
+ <button class="mcard" onclick="groupM()"><span>👥</span><div><b>${bi('مع مجموعات','Groups')}</b><small>${bi('اختر فريقك واللعب جماعياً','Pick a team and play together')}</small></div></button>
+ </div>
+ <button class="bt" onclick="$('.md').remove()">${t('close')}</button>`)
+}
+function friendM(){
+ modal(`<div class="ttl"><h2>${bi('ضد صديق','vs Friend')}</h2></div>
+ <div class="mlist">
+ <button class="mcard" onclick="mk()"><span>➕</span><div><b>${bi('إنشاء غرفة','Create room')}</b><small>${bi('ستحصل على كود لتشاركه مع صديقك','You get a code to share')}</small></div></button>
+ <button class="mcard" onclick="codeM()"><span>🔑</span><div><b>${bi('الدخول إلى غرفة','Join a room')}</b><small>${bi('أدخل الكود الذي أرسله لك صديقك','Enter the code your friend sent')}</small></div></button>
+ </div>
+ <p class="err" id="re"></p>
+ <button class="bt" onclick="modes()">${bi('رجوع','Back')}</button>`)
+}
+function codeM(){
+ modal(`<div class="ttl"><h2>${bi('أدخل الكود','Enter the code')}</h2></div>
+ <input id="rc" type="text" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter')jn()">
+ <p class="err" id="re"></p>
+ <button class="bt pri" onclick="jn()">${bi('دخول','Join')}</button>
+ <button class="bt" onclick="friendM()">${bi('رجوع','Back')}</button>`)
+}
+function lobby(v){
+ const ks=Object.keys(v.p||{}),ps=ks.map(k=>v.p[k]),host=v.h===R.id,full=ps.length>1;
+ const slot=(p,k)=>p?`<div class="sl on"><div class="slp2">${av(p)}</div><b>${esc(p.n)}</b><span>${k===v.h?bi('المضيف','Host'):bi('جاهز','Ready')}</span></div>`:`<div class="sl"><div class="slp">+</div><b>${bi('بانتظار صديق','Waiting')}</b><span>${bi('شارك الكود','Share the code')}</span></div>`;
+ modal(`<div class="ttl"><h2>${bi('غرفة صديق','Friend room')}</h2></div>
+ <div class="code"><small>${bi('كود الغرفة','Room code')}</small><h1>${R.c}</h1></div>
+ <div class="slots">${slot(ps[0],ks[0])}${slot(ps[1],ks[1])}</div>
+ ${host?(full?`<button class="bt pri big" onclick="go()">${bi('ابدأ المباراة','Start match')}</button>`:`<p class="mu">${bi('انتظر دخول صديقك...','Waiting for your friend...')}</p>`):`<p class="mu">${bi('بانتظار المضيف ليبدأ','Waiting for the host to start')}</p>`}
+ <button class="bt" onclick="leave()">${bi('مغادرة','Leave')}</button>`)
+}
+function groupM(){
+ modal(`<div class="ttl"><h2>${bi('اختر فريقك','Pick your team')}</h2></div>
+ <div class="mlist">
+ <button class="mcard" onclick="teamM(0)"><span>🟡</span><div><b>${bi('الفريق الذهبي','Gold team')}</b><small>${bi('اختر هذا الفريق','Choose this team')}</small></div></button>
+ <button class="mcard" onclick="teamM(1)"><span>⚫</span><div><b>${bi('الفريق الأسود','Black team')}</b><small>${bi('اختر هذا الفريق','Choose this team')}</small></div></button>
+ </div>
+ <button class="bt" onclick="modes()">${bi('رجوع','Back')}</button>`)
+}
+function teamM(i){
+ const n=[bi('الفريق الذهبي','Gold team'),bi('الفريق الأسود','Black team')][i];
+ modal(`<div class="ttl"><h2>${n}</h2></div>
+ <div class="slots"><div class="sl on"><div class="slp2">${av(S.user)}</div><b>${esc(S.user.name)}</b><span>${bi('أنت','You')}</span></div><div class="sl"><div class="slp">+</div><b>${bi('فارغ','Empty')}</b></div></div>
+ <p class="mu">${bi('وضع المجموعات قيد التطوير، وسيعمل مع عدة لاعبين لاحقاً.','Group mode is in progress and will support several players later.')}</p>
+ <button class="bt" onclick="groupM()">${bi('رجوع','Back')}</button>`)
+}
 </script>
 </body>
 </html>
