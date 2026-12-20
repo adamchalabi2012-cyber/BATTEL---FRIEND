@@ -118,16 +118,26 @@ h1{font-size:54px;line-height:1.05;letter-spacing:.06em;background:linear-gradie
 #tb i{background:linear-gradient(#fff,#f2b21c)}
 .tg{border-color:var(--gd);background:radial-gradient(#e8892c80,#0000 72%);box-shadow:0 0 18px #f2b21c99,inset 0 0 12px #e8892c66}
 .md .w{border-radius:6px 24px 6px 24px;border-color:#f2b21c66;box-shadow:0 0 40px #000}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#cross{z-index:2}#hand{display:none}
+#sc{white-space:pre;font-size:22px;line-height:1.3}
+.sg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;width:100%}
+.sg2 .wc{flex:none}.sg2 .bt,.hl .sg .bt{min-width:0;padding:9px 12px;font-size:17px}
+.md .w:has(.sg2){width:min(760px,100%)}
+.md label{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;font-size:19px}
+.md select{width:100%}
+@keyframes zi{from{opacity:0;letter-spacing:.6em;filter:blur(10px)}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 <div id="app"></div>
 <div id="game" hidden>
  <video id="cam" playsinline muted autoplay></video>
- <div id="view"><div id="tg"></div></div>
+ <div id="view"><div id="tg"></div></div><canvas id="gl"></canvas>
  <div id="vig"></div><div id="cross"></div><div id="fl"></div><div id="hand"></div>
  <button id="pz" aria-label="pause">❚❚</button>
  <div id="sc" class="hud"></div><div id="tb"><i></i></div>
@@ -144,14 +154,27 @@ const T={
 ar:{age:'كم عمرك؟',cont:'متابعة',under:'اللعبة للبالغين فقط (18+). لا يمكنك الدخول.',acct:'تسجيل الدخول',guest:'الدخول كضيف',perm:'الكاميرا والموقع',permd:'الكاميرا هي خلفية اللعبة، والموقع يحدد منطقتك.',enable:'تفعيل',camno:'الكاميرا محظورة. اسمح بها من إعدادات المتصفح ثم أعد المحاولة.',name:'اسم اللاعب',gal:'من المعرض',sug:'اقتراحات',save:'حفظ',chg:'تغيير حساب Gmail',out:'تسجيل الخروج',play:'العب',weap:'الأسلحة',dark:'مظلم جداً',darkd:'لا تلعب في الظلام.',rot:'أدر هاتفك أفقياً',rl:'تعمير',resume:'استئناف',quit:'خروج',pause:'إيقاف مؤقت',score:'النقاط',google:'الدخول بحساب Gmail',gerr:'تعذّر تسجيل الدخول',again:'العب مجدداً',menu:'القائمة',lang:'اللغة',prof:'الملف الشخصي',room:'الغرفة',mk:'إنشاء غرفة',jn:'دخول بالكود',start:'ابدأ المبارزة',wait:'بانتظار صديقك… شاركه الكود',wait2:'بانتظار أن يبدأ صاحب الغرفة…',norm:'الغرفة غير موجودة أو بدأت',full:'الغرفة ممتلئة',win:'فزت!',lose:'خسرت',rerr:'تعذّر الاتصال بالخادم',close:'إغلاق'},
 en:{age:'Enter your age',cont:'Continue',under:'This game is for players 18 and over. You can’t enter.',acct:'Sign in',guest:'Play as guest',perm:'Camera & location',permd:'The camera is your game background. Location sets your region.',enable:'Enable',camno:'Camera is blocked. Allow it in your browser settings, then try again.',name:'Player name',gal:'From gallery',sug:'Suggestions',save:'Save',chg:'Change Gmail account',out:'Log out',play:'Play',weap:'Weapons',dark:'Too dark',darkd:'Don’t play in the dark.',rot:'Rotate your phone to landscape',rl:'RELOAD',resume:'Resume',quit:'Quit',pause:'Paused',score:'Score',google:'Sign in with Gmail',gerr:'Sign-in failed',again:'Play again',menu:'Menu',lang:'Language',prof:'Profile',room:'Room',mk:'Create room',jn:'Join with code',start:'Start duel',wait:'Waiting for your friend… share the code',wait2:'Waiting for the host to start…',norm:'Room not found or already started',full:'Room is full',win:'You win!',lose:'You lost',rerr:'Can’t reach the server',close:'Close'},
 fr:{age:'Quel âge avez-vous ?',cont:'Continuer',under:'Ce jeu est réservé aux 18 ans et plus. Vous ne pouvez pas entrer.',acct:'Connexion',guest:'Jouer en invité',perm:'Caméra et position',permd:'La caméra sert de fond de jeu. La position définit votre région.',enable:'Activer',camno:'Caméra bloquée. Autorisez-la dans les réglages du navigateur, puis réessayez.',name:'Pseudo',gal:'Depuis la galerie',sug:'Suggestions',save:'Enregistrer',chg:'Changer de compte Gmail',out:'Se déconnecter',play:'Jouer',weap:'Armes',dark:'Trop sombre',darkd:'Ne jouez pas dans le noir.',rot:'Tournez votre téléphone en paysage',rl:'RECHARGER',resume:'Reprendre',quit:'Quitter',pause:'Pause',score:'Score',google:'Se connecter avec Gmail',gerr:'Échec de la connexion',again:'Rejouer',menu:'Menu',lang:'Langue',prof:'Profil',room:'Salle',mk:'Créer une salle',jn:'Rejoindre avec un code',start:'Lancer le duel',wait:'En attente de votre ami… partagez le code',wait2:'En attente du lancement par l’hôte…',norm:'Salle introuvable ou déjà lancée',full:'Salle pleine',win:'Victoire !',lose:'Défaite',rerr:'Serveur injoignable',close:'Fermer'}};
+Object.assign(T.ar,{play:'العب ضد الدرون',shop:'المتجر',set:'الإعدادات',eq:'مجهّز',equip:'تجهيز',sound:'الصوت',vib:'الاهتزاز',qual:'جودة الرسوم',diff:'صعوبة الدرون',q0:'منخفضة',q1:'متوسطة',q2:'عالية',d0:'سهل',d1:'عادي',d2:'صعب',over:'سقطت!',wave:'الموجة',tap:'المس للبدء',introd:'ستطلب اللعبة الكاميرا والموقع',no3d:'لم يتحمّل محرك 3D. اتصل بالإنترنت مرة واحدة ثم أعد المحاولة.'});
+Object.assign(T.en,{play:'Play vs drones',shop:'Shop',set:'Settings',eq:'Equipped',equip:'Equip',sound:'Sound',vib:'Vibration',qual:'Graphics',diff:'Drone difficulty',q0:'Low',q1:'Medium',q2:'High',d0:'Easy',d1:'Normal',d2:'Hard',over:'You fell!',wave:'Wave',tap:'TAP TO START',introd:'The game will ask for camera and location',no3d:'3D engine failed to load. Connect to the internet once, then retry.'});
 // d=damage m=magazine r=ms between shots rl=reload ms a=auto; p=silhouette path (replace with real images via the img field)
-const W=[
+const W0=[
 {n:'P17',d:34,m:17,r:280,rl:1300,c:'#e8892c',v:[22,12,44],p:'M12 8h64v10H58l-4 5v14H38V23l-4-5H12z'},
 {n:'R6',d:70,m:6,r:600,rl:1800,c:'#f2b21c',v:[18,9,40],p:'M10 10h62v8H58v6h-6l-2 14H36l2-14h-4v-6H10z'},
 {n:'VX9',d:18,m:32,r:90,rl:1600,a:1,c:'#e8892c',v:[26,8,30],p:'M6 12h74v8H64v6H54v12H38V26H26l-6 10H10l4-10v-6H6z'},
 {n:'AR-X',d:28,m:30,r:120,rl:2000,a:1,c:'#e5484d',v:[24,9,16],p:'M2 14h112v7H92v5H64v5H54v12H38V31H24l-10 8H4l6-12V21H2z'},
 {n:'S12',d:90,m:8,r:800,rl:2400,c:'#f2b21c',v:[32,16,30],p:'M2 16h116v6H80v4H60v4H54v10H38V30H20l-10 8H2z'},
 {n:'SR-50',d:100,m:5,r:1100,rl:2600,c:'#e8892c',sc:1,v:[16,6,10],p:'M2 18h118v4H92v6H62v4H54v10H38V32H22l-10 8H2zM30 10h28v5H30z'}];
+W0.forEach((w,i)=>{w.l=[.3,.34,.42,.7,.62,1][i];w.$=[0,0,400,900,1200,2500][i]});
+const X=(i,o)=>({...W0[i],...o}),W=W0.concat([
+X(0,{n:'D50',d:55,m:7,r:420,rl:1500,l:.34,$:300}),
+X(2,{n:'MP7',d:20,m:40,r:75,rl:1500,l:.42,$:700}),
+X(3,{n:'M4X',d:32,m:30,r:100,rl:1900,l:.7,$:1100,c:'#f2b21c'}),
+X(3,{n:'AK-Z',d:40,m:30,r:130,rl:2100,l:.72,$:1500}),
+X(4,{n:'S12P',d:70,m:12,r:500,rl:2800,a:1,l:.9,$:2200}),
+X(3,{n:'LMG-9',d:26,m:80,r:70,rl:4200,l:.95,$:3000,c:'#e5484d'}),
+X(5,{n:'AWP-X',d:180,m:5,r:1300,rl:2800,l:1.05,$:3500}),
+X(5,{n:'RAIL',d:600,m:3,r:1800,rl:3200,l:1.1,$:6000,c:'#5ec8ff'})]);
+const own=i=>(S.own=S.own||[0,1]).includes(i);
 const EM=['🦅','🐺','🦂','🐍','🦁','🦈','🐉','💀'];
 const $=s=>document.querySelector(s);
 const VW=()=>Math.max(innerWidth,innerHeight),VH=()=>Math.min(innerWidth,innerHeight);
@@ -159,6 +182,7 @@ let S={};try{S=JSON.parse(localStorage.z||'{}')}catch(e){}
 const CP=location.pathname.replace(/[^/]*$/,'');
 if(!S.lang){try{const m=document.cookie.match(/(?:^|; )zs=([^;]*)/);if(m)S=JSON.parse(decodeURIComponent(m[1]))}catch(e){}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if(S.c==null)S.c=300;
 const sv=()=>{try{localStorage.z=JSON.stringify(S)}catch(e){}
  try{const c={...S};if(c.user&&c.user.av&&c.user.av.img&&c.user.av.img.startsWith('data:'))c.user={...c.user,av:{e:'🦅'}};const j=encodeURIComponent(JSON.stringify(c));if(j.length<3600)document.cookie='zs='+j+';max-age=31536000;path='+CP+';SameSite=Lax'}catch(e){}};
 const t=k=>(T[S.lang]||T.en)[k]||T.en[k]||k;
@@ -177,10 +201,11 @@ ${w.sc?`<rect x="85" y="64" width="30" height="64" rx="9" fill="#111114" stroke=
 <path d="M156 204 C160 150 144 124 118 124 L110 152 L112 204Z" fill="url(#${b})" stroke="#555"/>
 <ellipse cx="70" cy="136" rx="14" ry="8" fill="url(#${m})" stroke="#4a3810"/><ellipse cx="130" cy="136" rx="14" ry="8" fill="url(#${m})" stroke="#4a3810"/></svg>`};
 
+let booted=0;
 function route(){
  document.documentElement.lang=S.lang||'en';document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
  if(S.minor)return blocked();if(!S.lang)return langs();if(!S.ok)return ageS();
- if(!S.user)return acct();if(!S.perm)return permS();home();
+ if(!S.user)return acct();if(!booted)return intro();home();
 }
 function langs(){app(`<h1>ZONE</h1><div class="ttl"><h2>Language · اللغة</h2></div><div class="lg">${L.map(([c,n])=>`<button onclick="setL('${c}')">${n}</button>`).join('')}</div>`)}
 function setL(c){S.lang=c;sv();route()}
@@ -203,17 +228,32 @@ async function gin(){
 if(auth)auth.getRedirectResult().then(r=>{if(r&&r.user)gset(r.user)}).catch(()=>{});
 function permS(){app(`<h1>ZONE</h1><div class="ttl"><h2>${t('perm')}</h2></div><p class="w mu" style="font-size:19px">📷 📍<br>${t('permd')}</p><p class="err" id="pe"></p><button class="bt pri" onclick="perm()">${t('enable')}</button>`)}
 async function perm(){
- let ok=0;
- try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(x=>x.stop());ok=1}catch(e){}
- await new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(r,r,{timeout:8000}):r());
- if(ok){S.perm=1;sv();route()}else $('#pe').textContent=t('camno');
+ try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(x=>x.stop())}catch(e){}
+ await new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(r,r,{timeout:6000}):r());
+ try{if(DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
 }
 function home(){
+ if(!own(S.w||0))S.w=0;
  const u=S.user,w=W[S.w=S.w||0],bar=(l,v)=>`<div class="st">${l}<u><i style="width:${Math.round(v)}%"></i></u></div>`;
- app(`<div class="hm"><div class="hl"><h1>ZONE</h1><button class="pf" onclick="prof()">${av(u)}<b>${esc(u.name)}</b></button><button class="bt pri big" onclick="play()">${t('play')}</button><button class="bt" onclick="roomUI()">${t('room')}</button></div>
- <div class="hr"><div class="stage">${hv(w,'s')}<div class="sw"><div class="wn">${w.n}</div>${bar('DMG',w.d)}${bar('MAG',w.m/32*100)}${bar('ROF',Math.min(100,60000/w.r/7))}</div></div>
- <div class="th">${W.map((x,i)=>`<button class="${i==S.w?'on':''}" onclick="S.w=${i};sv();home()" aria-label="${x.n}">${ws(x)}<span>${x.n}</span></button>`).join('')}</div></div></div>`);
+ app(`<div class="hm"><div class="hl"><h1>ZONE</h1><button class="pf" onclick="prof()">${av(u)}<b>${esc(u.name)}</b></button><button class="bt pri big" onclick="play()">${t('play')}</button><div class="sg"><button class="bt" onclick="roomUI()">${t('room')}</button><button class="bt" onclick="shop()">🛒 ${t('shop')}</button><button class="bt" onclick="sett()">⚙ ${t('set')}</button></div></div>
+ <div class="hr"><div class="stage">${ws(w)}<div class="sw"><div class="wn">${w.n}</div><div class="mu">🪙 ${S.c}</div>${bar('DMG',Math.min(100,w.d/6))}${bar('MAG',Math.min(100,w.m))}${bar('ROF',Math.min(100,60000/w.r/7))}</div></div>
+ <div class="th">${W.map((x,i)=>own(i)?`<button class="${i==S.w?'on':''}" onclick="S.w=${i};sv();home()" aria-label="${x.n}">${ws(x)}<span>${x.n}</span></button>`:'').join('')}</div></div></div>`);
 }
+function shop(){modal(`<div class="ttl"><h2>🛒 ${t('shop')}</h2></div><h1 style="font-size:36px">🪙 ${S.c}</h1><div class="sg2">${W.map((w,i)=>`<div class="wc ${i==S.w?'on':''}">${ws(w)}<b>${w.n}</b><div class="mu">DMG ${w.d} · MAG ${w.m}</div><button class="bt" onclick="buy(${i})">${own(i)?(i==S.w?'✓ '+t('eq'):t('equip')):'🪙 '+w.$}</button></div>`).join('')}</div><button class="bt" onclick="$('.md').remove();home()">${t('close')}</button>`)}
+function buy(i){const w=W[i];if(!own(i)){if(S.c<w.$)return snd(.05);S.c-=w.$;S.own.push(i)}S.w=i;sv();shop()}
+function sett(){const o=(a,v)=>a.map((x,i)=>`<option value="${i}" ${i==v?'selected':''}>${x}</option>`).join('');
+ modal(`<div class="ttl"><h2>⚙ ${t('set')}</h2></div>
+ <select onchange="S.lang=this.value;sv();route();sett()" aria-label="${t('lang')}">${L.map(([c,n])=>`<option value="${c}" ${c===S.lang?'selected':''}>${n}</option>`).join('')}</select>
+ <label>${t('sound')}<input type="checkbox" ${S.sd?'':'checked'} onchange="S.sd=!this.checked;sv()"></label>
+ <label>${t('vib')}<input type="checkbox" ${S.vb?'':'checked'} onchange="S.vb=!this.checked;sv()"></label>
+ <label>${t('qual')}<select onchange="S.q=+this.value;sv()">${o([t('q0'),t('q1'),t('q2')],S.q==null?1:S.q)}</select></label>
+ <label>${t('diff')}<select onchange="S.df=+this.value;sv()">${o([t('d0'),t('d1'),t('d2')],S.df==null?1:S.df)}</select></label>
+ <div class="sg"><button class="bt" onclick="pc()">📷 ${t('enable')}</button><button class="bt" onclick="pl()">📍 ${t('enable')}</button></div><p class="mu" id="se"></p>
+ <button class="bt pri" onclick="$('.md').remove()">${t('close')}</button>`)}
+async function pc(){try{(await navigator.mediaDevices.getUserMedia({video:true})).getTracks().forEach(x=>x.stop());$('#se').textContent='📷 ✓'}catch(e){$('#se').textContent=t('camno')}}
+function pl(){navigator.geolocation?navigator.geolocation.getCurrentPosition(()=>$('#se').textContent='📍 ✓',()=>$('#se').textContent='📍 ✗',{timeout:8000}):0}
+function intro(){app(`<h1 style="font-size:96px;animation:zi 1.2s both">ZONE</h1><p class="mu">📷 📍 ${t('introd')}</p><button class="bt pri big" onclick="enter()">${t('tap')}</button>`)}
+async function enter(){await perm();booted=1;route()}
 let tmp;
 function prof(keep){
  if(!keep)tmp={...S.user};else if($('#pn'))tmp.name=$('#pn').value;
@@ -238,32 +278,129 @@ function out(){S.user=null;sv();try{auth&&auth.signOut()}catch(e){}$('.md').remo
 // ---------- Game ----------
 function lockLand(){const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(()=>screen.orientation.lock('landscape')).catch(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}})}
 document.addEventListener('click',()=>{if(!document.fullscreenElement)lockLand()});
-let G=null,AC;
+let G=null,AC,GL=null,DV=null,eu,q1,q0,qq,qy,zz,up,V,tmp3;
+addEventListener('deviceorientation',e=>{if(e.alpha!=null)DV=[e.alpha,e.beta,e.gamma]});
+addEventListener('resize',()=>GL&&rsz());
 const cam=$('#cam'),tg=$('#tg'),hand=$('#hand');
-function snd(){try{AC=AC||new AudioContext();const n=AC.sampleRate*.12,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start()}catch(e){}}
+const vib=n=>{if(!S.vb&&navigator.vibrate)navigator.vibrate(n)};
+function snd(n=.12,g=1){if(S.sd)return;try{AC=AC||new AudioContext();const k=AC.sampleRate*n,b=AC.createBuffer(1,k,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<k;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/k,3)*g;const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start()}catch(e){}}
+// s=scout g=gunner k=kamikaze (one-hit kill) t=tank (heavy) z=golden secret drone
+const DT={s:{hp:60,sp:4,sz:.6,rw:20,dm:6,fr:2800,c:0x2d3138,led:0x35ff7a},g:{hp:150,sp:3,sz:.85,rw:20,dm:10,fr:2000,c:0x3a3f47,led:0xffb020},k:{hp:350,sp:11,sz:.9,rw:100,dm:100,fr:0,kam:1,c:0x4a1d1d,led:0xff2020},t:{hp:1200,sp:2,sz:1.5,rw:250,dm:35,fr:3200,c:0x22262c,led:0xff2020},z:{hp:200,sp:9,sz:.7,rw:300,dm:0,fr:0,c:0xd4a017,led:0xffffff}};
+function mkDrone(k){
+ const T=DT[k],g=new THREE.Group(),M=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r}),
+ add=(geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);g.add(o);return o},bm=M(T.c,.5,.4);
+ add(new THREE.BoxGeometry(.5,.14,.7),bm,0,0,0);
+ const tp=add(new THREE.SphereGeometry(.2,14,10),M(T.c,.4,.3),0,.08,0);tp.scale.set(1,.55,1.4);
+ add(new THREE.SphereGeometry(.09,12,10),M(0x0a0a0c,.3,.15),0,-.1,.33);
+ g.led=add(new THREE.SphereGeometry(.045,8,6),new THREE.MeshBasicMaterial({color:T.led}),0,.02,.37);
+ g.pr=[];
+ for(const x of[-1,1])for(const z of[-1,1]){
+  const a=add(new THREE.BoxGeometry(.8,.035,.06),bm,x*.3,0,z*.3);a.rotation.y=x*z>0?-Math.PI/4:Math.PI/4;
+  add(new THREE.CylinderGeometry(.065,.065,.1,10),M(0x111111,.5,.4),x*.58,.04,z*.58);
+  g.pr.push(add(new THREE.BoxGeometry(.62,.012,.07),M(0x0c0c0c,.2,.6),x*.58,.1,z*.58));
+  add(new THREE.CylinderGeometry(.31,.31,.004,18),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.07}),x*.58,.1,z*.58);
+ }
+ g.scale.setScalar(T.sz);return g}
+// first-person weapon + gloved hands (barrel points to -z)
+function gun(w){
+ const g=new THREE.Group(),M=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r}),
+ B=(a,b,c,x,y,z,mt,rx)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),mt);o.position.set(x,y,z);if(rx)o.rotation.x=rx;g.add(o);return o},
+ Y=(r,l,x,y,z,mt)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,14),mt);o.rotation.x=Math.PI/2;o.position.set(x,y,z);g.add(o)},
+ s=M(0x202226,.5,.4),p=M(0x2b2c30,.2,.7),gl=M(0x131416,0,.95),sl=M(0x39402f,0,.9),L=w.l,pi=L<.4;
+ B(.05,.07,L*.5,0,0,-L*.3,s);B(.052,.008,L*.35,0,.039,-L*.3,M(w.c,.3,.5));
+ Y(.013,L*.55,0,.012,-L*.72,s);Y(.019,.05,0,.012,-L*.97,s);
+ B(.042,.11,.055,0,-.085,.02,p,.25);
+ if(!pi){B(.036,.13,.05,0,-.1,-L*.32,p,.12);B(.06,.06,L*.3,0,-.005,-L*.62,p)}
+ if(L>.55)B(.045,.085,.2,0,-.005,.17,p);
+ if(w.sc)Y(.026,.2,0,.07,-L*.3,s);else{B(.008,.02,.008,0,.045,-L*.97,s);B(.02,.016,.008,0,.045,-L*.08,s)}
+ B(.062,.07,.1,0,-.13,.025,gl,.25);B(.03,.03,.07,.036,-.1,0,gl);
+ B(.075,.07,.14,0,-.05,pi?-L*.45:-L*.62,gl);
+ B(.085,.085,.5,.02,-.17,.3,sl,.45);
+ B(.085,.085,.5,-.07,-.12,(pi?-L*.45:-L*.62)+.34,sl,.4).rotation.z=.2;
+ const f=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshBasicMaterial({color:0xffd070}));f.position.set(0,.012,-L-.03);f.visible=false;g.add(f);g.mf=f;
+ return g}
+function initGL(){
+ if(!window.THREE)return 0;
+ if(!GL)try{
+  const T3=THREE;eu=new T3.Euler();q1=new T3.Quaternion(-Math.SQRT1_2,0,0,Math.SQRT1_2);q0=new T3.Quaternion();qq=new T3.Quaternion();qy=new T3.Quaternion();zz=new T3.Vector3(0,0,1);up=new T3.Vector3(0,1,0);V=new T3.Vector3();tmp3=new T3.Vector3();
+  const r=new T3.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:true});r.autoClear=false;
+  const sc=new T3.Scene(),vs=new T3.Scene();
+  [sc,vs].forEach(x=>{x.add(new T3.HemisphereLight(0xdde8ff,0x2a2018,1.2));const l=new T3.DirectionalLight(0xffffff,1.5);l.position.set(3,6,4);x.add(l);const l2=new T3.DirectionalLight(0xffb060,.7);l2.position.set(-4,-1,-3);x.add(l2)});
+  GL={r,sc,vs,cam:new T3.PerspectiveCamera(70,1,.1,200),vc:new T3.PerspectiveCamera(55,1,.01,10),fx:[]};
+ }catch(e){return 0}
+ return 1}
+function rsz(){const w=VW(),h=VH();GL.r.setPixelRatio(Math.min(devicePixelRatio,[1,1.5,2][S.q==null?1:S.q]));GL.r.setSize(w,h,false);[GL.cam,GL.vc].forEach(c=>{c.aspect=w/h;c.updateProjectionMatrix()})}
 async function play(duel){
  const w=W[S.w||0];
+ if(!initGL())return modal(`<p class="err">${t('no3d')}</p><button class="bt" onclick="$('.md').remove()">${t('close')}</button>`);
  try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}
  $('#app').hidden=true;$('#game').hidden=false;document.body.classList.add('gm');
- G={w,a:w.m,sc:0,t:60,o:[0,0],aim:0,tg:[],n:0,last:0,duel:!!duel};
- hand.innerHTML=hv(w,'g');
+ G={w,a:w.m,sc:0,t:60,o:[0,0],aim:0,tg:[],n:0,last:0,duel:!!duel,hp:100,k:0,c:0,wv:1,dr:[],sp:0,yaw:0,pit:0,z:1,ads:0,kick:0};
  $('#rl').textContent=t('rl');$('#dt').textContent=t('dark');$('#dd').textContent=t('darkd');
- $('#aim').classList.remove('on');tg.innerHTML='';lay();hud();ammo();
+ $('#aim').classList.remove('on');tg.innerHTML='';hud();ammo();
+ if(GL.gun)GL.vs.remove(GL.gun);GL.gun=gun(w);GL.vs.add(GL.gun);GL.fx=[];rsz();
+ const id=GL.id=Symbol(),f=x=>{if(GL.id!==id||!G)return;requestAnimationFrame(f);step(x)};requestAnimationFrame(f);
  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(s=>{if(!G){s.getTracks().forEach(x=>x.stop());return}G.s=s;cam.srcObject=s}).catch(()=>{});
  G.tk=setInterval(tick,100);
  if(duel)loadDet().catch(()=>{});
 }
+function spawnD(){
+ const w=G.wv,r=Math.random(),k=r<.04?'z':r<.1&&w>=3?'t':r<.22&&w>=2?'k':r<.5?'g':'s',T=DT[k],m=mkDrone(k),
+ d=GL.cam.getWorldDirection(V),az=Math.atan2(d.x,-d.z)+(Math.random()-.5)*1.6,rr=18+Math.random()*8,now=performance.now();
+ m.position.set(Math.sin(az)*rr,2+Math.random()*5,-Math.cos(az)*rr);GL.sc.add(m);
+ G.dr.push({m,k,T,hp:T.hp*(1+.08*(w-1)),v:new THREE.Vector3(),wp:new THREE.Vector3(),nw:0,nf:now+1500+Math.random()*(T.fr||1500),ch:0,hf:0,at:0,R:.75*T.sz+.15});
+}
+function boom(p,s=1){const m=new THREE.Mesh(new THREE.SphereGeometry(.35*s,10,8),new THREE.MeshBasicMaterial({color:0xff8a20,transparent:true,opacity:1}));m.position.copy(p);GL.sc.add(m);GL.fx.push({m,t:.4,bm:1});snd(.45,1.3)}
+function trc(a){const b=new THREE.Vector3(0,-.1,0),m=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1,5),new THREE.MeshBasicMaterial({color:0xff4020}));m.scale.y=a.distanceTo(b);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());GL.sc.add(m);GL.fx.push({m,t:.12})}
+function hurtP(d){G.hp=Math.max(0,G.hp-d);const g=$('#game');g.classList.add('hurt');setTimeout(()=>g.classList.remove('hurt'),240);vib(d>30?[200,50,200]:90);snd(.18,.9);hud();if(!G.hp)fin()}
+function kill(b){GL.sc.remove(b.m);G.dr=G.dr.filter(x=>x!==b);boom(b.m.position,b.T.sz);G.k++;G.c+=b.T.rw;S.c+=b.T.rw;sv();G.wv=1+Math.floor(G.k/6);hud();vib(40)}
+function updD(o,dt,t){
+ const m=o.m,T=o.T,p=m.position;
+ if(t>o.nw){const d=GL.cam.getWorldDirection(V),az=Math.atan2(d.x,-d.z)+(Math.random()-.5)*2.2,rr=o.at?0:8+Math.random()*10;o.wp.set(Math.sin(az)*rr,o.at?-.2:1+Math.random()*6,-Math.cos(az)*rr);o.nw=t+(o.at?200:2200+Math.random()*2000)}
+ if(T.kam&&!o.at&&t>o.nf){o.at=1;o.nw=0;snd(.5,.8);vib([60,40,60])}
+ tmp3.copy(o.wp).sub(p);const dist=tmp3.length();
+ tmp3.normalize().multiplyScalar(o.at?T.sp:T.sp*Math.min(1,dist/3));
+ o.v.lerp(tmp3,Math.min(1,dt*(o.at?4:1.5)));p.addScaledVector(o.v,dt);
+ m.lookAt(0,0,0);m.rotateZ(-o.v.x*.05);m.rotateX(o.v.y*.04);
+ m.scale.setScalar(T.sz*(t<o.hf?1.1:1));
+ m.pr.forEach(q=>q.rotation.y+=dt*70);
+ if(T.kam){
+  if(p.length()<1.3){boom(p,2);G.dr=G.dr.filter(x=>x!==o);GL.sc.remove(m);hurtP(T.dm);return}
+  m.led.material.color.setHex(o.at&&t%240<120?0xffffff:T.led);
+ }else if(T.fr){
+  if(!o.ch&&t>o.nf){o.ch=t+600;snd(.05,.6)}
+  if(o.ch){m.led.material.color.setHex(t%200<100?0xffffff:T.led);if(t>o.ch){o.ch=0;o.nf=t+T.fr*(.7+Math.random()*.6);trc(p);if(Math.random()<[.35,.5,.7][S.df==null?1:S.df])hurtP(T.dm)}}
+ }
+}
+function step(t){
+ const dt=Math.min(.05,(t-(GL.lt||t))/1000);GL.lt=t;
+ G.z+=((G.aim?1.6:1)-G.z)*Math.min(1,dt*10);G.ads+=((G.aim?1:0)-G.ads)*Math.min(1,dt*12);
+ GL.cam.fov=70/G.z;GL.cam.updateProjectionMatrix();
+ if(!G.duel){
+  if(DV){const [a,b,c]=DV.map(x=>x*Math.PI/180),o=((screen.orientation&&screen.orientation.angle)||0)*Math.PI/180;eu.set(b,a,-c,'YXZ');qq.setFromEuler(eu).multiply(q1).multiply(q0.setFromAxisAngle(zz,-o));qq.premultiply(qy.setFromAxisAngle(up,G.yaw))}
+  else{eu.set(G.pit,G.yaw,0,'YXZ');qq.setFromEuler(eu)}
+  GL.cam.quaternion.copy(qq);GL.cam.updateMatrixWorld();
+ }
+ if(!G.pz){
+  G.kick*=Math.pow(.0005,dt);
+  if(!G.duel){
+   if(G.dr.length<Math.min(2+G.wv,7)&&t>G.sp){spawnD();G.sp=t+3200-Math.min(1800,G.wv*150)}
+   G.dr.slice().forEach(o=>updD(o,dt,t));
+  }
+  GL.fx=GL.fx.filter(f=>{f.t-=dt;if(f.t<=0){GL.sc.remove(f.m);return 0}if(f.bm){f.m.scale.multiplyScalar(1+dt*5);f.m.material.opacity=Math.min(1,f.t*2.5)}return 1});
+ }
+ const g=GL.gun,a=G.ads,rp=G.rl?Math.min(1,(t-G.rs)/G.w.rl):0,rv=Math.sin(rp*Math.PI);
+ g.position.set(.17*(1-a*.95),-.19+.11*a-.05*rv+Math.sin(t/650)*.0025,-.25+G.kick*.04);
+ g.rotation.set(G.kick*.1-.7*rv,0,0);g.mf.visible=t<(GL.mf||0);
+ GL.r.clear();GL.r.render(GL.sc,GL.cam);GL.r.clearDepth();GL.r.render(GL.vs,GL.vc);
+}
 function hud(){
  if(G.duel){const v=R&&R.v,me=v&&v.p&&v.p[R.id],op=v&&v.p&&Object.entries(v.p).find(([q])=>q!==R.id);$('#sc').textContent=op?op[1].n+' '+op[1].hp:'';$('#tb i').style.height=(me?me.hp:100)+'%';return}
- $('#sc').textContent=G.sc;$('#tb i').style.height=Math.max(0,G.t/60*100)+'%'}
+ $('#sc').textContent='🪙 '+G.c+'\n✖ '+G.k+'  ⚡ '+G.wv;$('#tb i').style.height=G.hp+'%'}
 function ammo(){$('#am').innerHTML=`${G.a}<small>/${G.w.m}</small>`;$('#ab').innerHTML=Array.from({length:G.w.m},(_,i)=>`<i class="${i<G.a?'on':''}"></i>`).join('')}
-function lay(){tg.style.transform=`translate(${G.o[0]}px,${G.o[1]}px) scale(${G.aim?1.6:1})`}
-function spawn(){const e=document.createElement('div');e.className='tg';e.style.left=(VW()*(.2+Math.random()*.6)-G.o[0])+'px';e.style.top=(VH()*(.25+Math.random()*.4)-G.o[1])+'px';tg.appendChild(e);G.tg.push({e,h:100,d:Date.now()+4500})}
 function tick(){
  if(!G||G.pz)return;
- if(!G.duel){G.t-=.1;if(G.t<=0)return fin()}hud();
- G.n++;if(!G.duel&&G.n%10==0&&G.tg.length<4)spawn();
- G.tg=G.tg.filter(x=>{if(Date.now()>x.d){x.e.remove();return 0}return 1});
+ hud();G.n++;
  if(G.n%6==0)dark();
  if(G.duel&&det&&!G.bz&&G.n%4==0&&cam.videoWidth){G.bz=1;det.detect(cam,4).then(r=>{if(G){G.dp=r.filter(x=>x.class==='person'&&x.score>.5);G.dt=Date.now()}}).catch(()=>{}).finally(()=>{if(G)G.bz=0})}
 }
@@ -276,39 +413,41 @@ function dark(){
 function shoot(){
  if(!G||G.pz||G.rl||Date.now()-G.last<G.w.r)return;
  if(G.a<=0)return reload();
- G.last=Date.now();G.a--;snd();navigator.vibrate&&navigator.vibrate(18);
- hand.classList.remove('rc');$('#fl').classList.remove('on');void hand.offsetWidth;hand.classList.add('rc');$('#fl').classList.add('on');
+ G.last=Date.now();G.a--;snd();vib(18);G.kick=1;GL.mf=performance.now()+55;
  ammo();hit();if(!G.a)setTimeout(reload,250);
 }
 function hit(){
  if(G.duel)return duelHit();
- const cx=innerWidth/2,cy=innerHeight/2;let b=null,bd=1e9;
- G.tg.forEach(x=>{const r=x.e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-cx,r.top+r.height/2-cy);if(d<r.width/2&&d<bd){b=x;bd=d}});
- if(!b)return;b.h-=G.w.d;
- if(b.h<=0){b.e.classList.add('x');setTimeout(()=>b.e.remove(),250);G.tg=G.tg.filter(x=>x!==b);G.sc+=100;hud()}
+ const o=GL.cam.position,d=GL.cam.getWorldDirection(V);let b=null,bt=1e9;
+ G.dr.forEach(x=>{tmp3.copy(x.m.position).sub(o);const t=tmp3.dot(d);if(t<=0||t>bt)return;if(tmp3.addScaledVector(d,-t).length()<x.R+t*.012){b=x;bt=t}});
+ if(!b)return;
+ const c=$('#cross');c.style.filter='drop-shadow(0 0 8px #f2b21c) brightness(1.7)';setTimeout(()=>c.style.filter='',120);
+ b.hp-=G.w.d;b.hf=performance.now()+120;if(b.hp<=0)kill(b);
 }
-function reload(){if(!G||G.rl||G.a==G.w.m)return;G.rl=1;$('#rl').classList.add('on');setTimeout(()=>{if(!G)return;G.a=G.w.m;G.rl=0;$('#rl').classList.remove('on');ammo()},G.w.rl)}
+function reload(){if(!G||G.rl||G.a==G.w.m)return;G.rl=1;G.rs=performance.now();$('#rl').classList.add('on');setTimeout(()=>{if(!G)return;G.a=G.w.m;G.rl=0;$('#rl').classList.remove('on');ammo()},G.w.rl)}
 function stopG(){
  clearInterval(G.tk);clearInterval(G.iv);if(G.s)G.s.getTracks().forEach(x=>x.stop());cam.srcObject=null;tg.innerHTML='';
+ if(GL){GL.id=0;G.dr.forEach(o=>GL.sc.remove(o.m));GL.fx.forEach(f=>GL.sc.remove(f.m));GL.fx=[];GL.r.clear()}
  $('#game').hidden=true;$('#app').hidden=false;document.body.classList.remove('gm');
-  if(G.duel)leave();
+ if(G.duel)leave();
  G=null;
 }
 function modal(h){const m=$('.md');if(m)m.remove();const d=document.createElement('div');d.className='md';d.innerHTML=`<div class="w">${h}</div>`;document.body.appendChild(d)}
 function fin(){
- G.pz=1;const sc=G.sc;
- modal(`<div class="ttl"><h2>${t('score')}</h2></div><h1>${sc}</h1><button class="bt pri" onclick="$('.md').remove();stopG();play()">${t('again')}</button><button class="bt" onclick="$('.md').remove();stopG();home()">${t('menu')}</button>`);
+ if(G.over)return;G.over=1;G.pz=1;sv();
+ modal(`<div class="ttl"><h2>${t('over')}</h2></div><p>${t('wave')} ${G.wv} · ✖ ${G.k}</p><h1>🪙 ${G.c}</h1><button class="bt pri" onclick="$('.md').remove();stopG();play()">${t('again')}</button><button class="bt" onclick="$('.md').remove();stopG();home()">${t('menu')}</button>`);
 }
 $('#pz').onclick=()=>{if(!G)return;G.pz=1;modal(`<div class="ttl"><h2>${t('pause')}</h2></div><button class="bt pri" onclick="$('.md').remove();G.pz=0">${t('resume')}</button><button class="bt" onclick="$('.md').remove();stopG();home()">${t('quit')}</button>`)};
-$('#aim').onclick=()=>{if(!G)return;G.aim=!G.aim;$('#aim').classList.toggle('on',!!G.aim);lay()};
+$('#aim').onclick=()=>{if(!G)return;G.aim=!G.aim;$('#aim').classList.toggle('on',!!G.aim)};
 $('#rl').onclick=()=>reload();
 const fb=$('#fire');
 fb.onpointerdown=e=>{e.preventDefault();if(!G)return;shoot();if(G.w.a){clearInterval(G.iv);G.iv=setInterval(shoot,G.w.r)}};
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>fb.addEventListener(ev,()=>{if(G)clearInterval(G.iv)}));
 const vw=$('#view');let dr=null;
 vw.onpointerdown=e=>{dr=[e.clientX,e.clientY];vw.setPointerCapture(e.pointerId)};
-vw.onpointermove=e=>{if(!dr||!G)return;let dx=e.clientX-dr[0],dy=e.clientY-dr[1];if(innerHeight>innerWidth){const q=dx;dx=-dy;dy=q}G.o[0]=Math.max(-320,Math.min(320,G.o[0]+dx));G.o[1]=Math.max(-200,Math.min(200,G.o[1]+dy));dr=[e.clientX,e.clientY];lay()};
+vw.onpointermove=e=>{if(!dr||!G)return;let dx=e.clientX-dr[0],dy=e.clientY-dr[1];if(innerHeight>innerWidth){const q=dx;dx=-dy;dy=q}G.yaw-=dx*.004;if(!DV)G.pit=Math.max(-1.2,Math.min(1.2,G.pit-dy*.004));dr=[e.clientX,e.clientY]};
 vw.onpointerup=vw.onpointercancel=()=>dr=null;
+
 // ---------- Rooms: duel against a friend (camera + person detection) ----------
 let R=null,det=null;
 function loadDet(){
@@ -316,15 +455,16 @@ function loadDet(){
  const ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e)});
  return ld('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js').then(()=>ld('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js')).then(()=>cocoSsd.load({base:'lite_mobilenet_v2'})).then(d=>det=d);
 }
+async function au(){if(auth&&!auth.currentUser)try{await auth.signInAnonymously()}catch(e){}}
 function roomUI(){modal(`<div class="ttl"><h2>${t('room')}</h2></div><button class="bt pri" onclick="mk()">${t('mk')}</button><input id="rc" type="text" maxlength="4" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:.3em"><button class="bt" onclick="jn()">${t('jn')}</button><p class="err" id="re"></p><button class="bt" onclick="$('.md').remove()">${t('close')}</button>`)}
 const rid=()=>S.pid||(S.pid=Math.random().toString(36).slice(2,8));
 async function mk(){
- if(!db)return $('#re').textContent=t('rerr');
+ if(!db)return $('#re').textContent=t('rerr');await au();
  const c=Math.random().toString(36).slice(2,6).toUpperCase(),id=rid();
  try{await db.ref('rooms/'+c).set({s:'lobby',h:id,p:{[id]:{n:S.user.name,hp:100}},c:Date.now()});watch(c,id)}catch(e){$('#re').textContent=t('rerr')+' ('+(e.code||'')+')'}
 }
 async function jn(){
- if(!db)return $('#re').textContent=t('rerr');
+ if(!db)return $('#re').textContent=t('rerr');await au();
  const c=$('#rc').value.trim().toUpperCase(),id=rid();if(c.length<4)return;
  try{
   const v=(await db.ref('rooms/'+c).once('value')).val();
