@@ -436,7 +436,7 @@ function home(){
  if(!own(S.w||0))S.w=0;
  const u=S.user,w=W[S.w=S.w||0],bar=(l,v)=>`<div class="st">${l}<u><i style="width:${Math.round(v)}%"></i></u></div>`;
  app(`<div class="top"><button class="pf" onclick="prof()">${av(u)}<b>${esc(u.name)}</b></button><span class="sp"></span><div class="chip">🪙 ${S.c}</div><button class="ib" onclick="sett()" aria-label="${t('set')}">⚙</button></div>
- <div class="mn"><div class="act"><h1>BATTER---FRIEND</h1><button class="bt pri big" onclick="modes()">${t('play')}</button><div class="row"><button class="bt tile" onclick="shop()" style="width:100%"><span>🛒</span>${t('shop')}</button></div></div>
+ <div class="mn"><div class="act"><h1>BATTER---FRIEND</h1><button class="bt pri big" onclick="modes()">${bi('اللعب','Play')}</button><div class="row"><button class="bt tile" onclick="shop()" style="width:100%"><span>🛒</span>${t('shop')}</button></div></div>
  <div class="stage">${wimg(w)}<div class="sw"><div class="wn">${w.n}</div>${bar('DMG',Math.min(100,w.d/6))}${bar('MAG',Math.min(100,w.m))}${bar('ROF',Math.min(100,60000/w.r/7))}</div></div></div>
  <div class="th">${W.map((x,i)=>own(i)?`<button class="${i==S.w?'on':''}" onclick="S.w=${i};sv();home()" aria-label="${x.n}">${wimg(x)}<span>${x.n}</span></button>`:'').join('')}</div>`);
 }
@@ -507,7 +507,7 @@ function scrAng(){const a=(screen.orientation&&screen.orientation.angle)||window
 function lockLand(){const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(()=>screen.orientation.lock('landscape')).catch(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}})}
 document.addEventListener('click',()=>{if(!document.fullscreenElement)lockLand()});
 let G=null,AC,GL=null,DV=null,eu,q1,q0,qq,qy,zz,up,V,tmp3;
-addEventListener('deviceorientation',e=>{if(e.alpha!=null)DV=[e.alpha,e.beta,e.gamma]});
+addEventListener('deviceorientation',e=>{if(e.beta!=null)DV=[e.alpha||0,e.beta,e.gamma||0]});
 addEventListener('resize',()=>GL&&rsz());
 const cam=$('#cam'),tg=$('#tg'),hand=$('#hand');
 const vib=n=>{if(!S.vb&&navigator.vibrate)navigator.vibrate(n)};
@@ -720,7 +720,7 @@ function stopG(){
  if(G.duel)leave();
  G=null;
 }
-function modal(h){const m=$('.md');if(m)m.remove();const d=document.createElement('div');d.className='md';d.innerHTML=`<div class="w">${h}</div>`;document.body.appendChild(d)}
+function modal(h){const m=$('.md');if(m)m.remove();const d=document.createElement('div');d.className='md'+(/class="(mh|lb)"/.test(h)?' full':'');d.innerHTML=`<div class="w">${h}</div>`;document.body.appendChild(d)}
 function fin(){
  if(G.over)return;G.over=1;G.pz=1;sv();
  modal(`<div class="ttl"><h2>${t('over')}</h2></div><p>${t('wave')} ${G.wv} · ✖ ${G.k}</p><div class="chip" style="font-size:30px">🪙 ${G.c}</div><button class="bt pri" onclick="$('.md').remove();stopG();play()">${t('again')}</button><button class="bt" onclick="$('.md').remove();stopG();home()">${t('menu')}</button>`);
@@ -761,7 +761,7 @@ async function jn(){
  try{
   const v=(await db.ref('rooms/'+c).once('value')).val();
   if(!v||v.s!=='lobby')return $('#re').textContent=t('norm');
-  if(!(v.p&&v.p[id])&&Object.keys(v.p||{}).length>=2)return $('#re').textContent=t('full'); // duel = 2 players max (host counts as one)
+  if(!(v.p&&v.p[id])&&Object.keys(v.p||{}).length>=MAXP)return $('#re').textContent=t('full'); // duel = 2 players max (host counts as one)
   await db.ref('rooms/'+c+'/p/'+id).set({n:S.user.name,hp:100});watch(c,id);
  }catch(e){$('#re').textContent=t('rerr')+' ('+(e.code||'')+')'}
 }
@@ -890,6 +890,132 @@ function teamM(i){
  <div class="slots"><div class="sl on"><div class="slp2">${av(S.user)}</div><b>${esc(S.user.name)}</b><span>${bi('أنت','You')}</span></div><div class="sl"><div class="slp">+</div><b>${bi('فارغ','Empty')}</b></div></div>
  <p class="mu">${bi('وضع المجموعات قيد التطوير، وسيعمل مع عدة لاعبين لاحقاً.','Group mode is in progress and will support several players later.')}</p>
  <button class="bt" onclick="groupM()">${bi('رجوع','Back')}</button>`)
+}
+</script>
+<style>
+.mh{display:flex;align-items:center;gap:10px;width:min(440px,100%)}
+.mh h2{font-size:26px;flex:1;text-align:start}
+.rnd{width:44px;height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--pn);font-size:20px;cursor:pointer;color:var(--tx);font-family:inherit;flex:none}
+.mc3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(440px,100%)}
+.mt{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:300px;border:none;border-radius:14px;padding:16px 6px;color:#fff;cursor:pointer;font-family:inherit;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.mt i{font-style:normal;font-size:44px;margin-top:auto}
+.mt b{font-size:19px;font-style:italic;font-weight:800}
+.mt small{font-size:13px;opacity:.9}
+.m1{background:linear-gradient(170deg,#e8922e,#8a3a1c)}
+.m2{background:linear-gradient(170deg,#d9707a,#5b2a3a)}
+.m3{background:linear-gradient(170deg,#4a4a7a,#1d1d33)}
+.lb{width:min(440px,100%);display:grid;gap:12px;justify-items:center}
+.lbT{display:flex;align-items:center;gap:8px;width:100%}
+.lbT small{color:var(--mu);font-size:14px;margin-inline-start:auto}
+.codeB{font-family:inherit;font-size:20px;background:var(--pn);border:1px solid var(--gd);border-radius:12px;padding:8px 14px;color:var(--tx);cursor:pointer}
+.codeB b{color:var(--gd);letter-spacing:.15em}
+.lg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.lc{display:grid;gap:6px;justify-items:center;align-content:center;min-height:110px;padding:10px 6px;background:var(--pn);border:1px dashed var(--ln);border-radius:12px;cursor:pointer}
+.lc.on{border:2px solid var(--gd)}
+.lc span{color:var(--mu);font-size:13px}
+.lcP{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:26px;color:var(--gd);border:1px dashed var(--gd)}
+.lcA{transform:scale(.8)}
+.ready{width:100%;font-family:inherit;font-style:italic;font-weight:800;font-size:24px;color:#fff;background:#1e8f4e;border:none;border-radius:12px;padding:14px;cursor:pointer}
+.ready:disabled{opacity:.5}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.tcol{display:grid;gap:6px}
+.tH{font-weight:800;font-style:italic;padding:8px;border-radius:10px;color:#fff}
+.tA{background:#2f6fb0}
+.tB{background:#a03a4a}
+</style>
+<script>
+const MAXP=12;
+let TM=0;
+function modes(){
+ modal(`<div class="mh"><button class="rnd" onclick="$('.md').remove()">✕</button><h2>${bi('اختر النمط','Choose mode')}</h2></div>
+ <div class="mc3">
+ <button class="mt m1" onclick="$('.md').remove();play()"><i>🚁</i><b>${bi('منفرد','Solo')}</b><small>${bi('ضد الدرون','vs drones')}</small></button>
+ <button class="mt m2" onclick="friendM()"><i>🔫</i><b>${bi('الجميع','Free for all')}</b><small>${bi('مع أصدقائك','With friends')}</small></button>
+ <button class="mt m3" onclick="groupM()"><i>🐺</i><b>${bi('فرق','Teams')}</b><small>${bi('3 ضد 3','3 vs 3')}</small></button>
+ </div>`)
+}
+function friendM(){
+ modal(`<div class="lb"><div class="lbT"><button class="rnd" onclick="modes()">${bi('رجوع','Back')}</button><small>${bi('حتى','Up to')} ${MAXP} ${bi('لاعبين','players')}</small></div>
+ <h2 style="font-size:30px">${bi('الجميع','Free for all')}</h2>
+ <div class="mlist">
+ <button class="mcard" onclick="mk()"><span>➕</span><div><b>${bi('إنشاء غرفة','Create room')}</b><small>${bi('ستحصل على كود لتشاركه','You get a code to share')}</small></div></button>
+ <button class="mcard" onclick="codeM()"><span>🔑</span><div><b>${bi('الدخول إلى غرفة','Join a room')}</b><small>${bi('أدخل الكود الذي أرسله لك صديقك','Enter the code your friend sent')}</small></div></button>
+ </div><p class="err" id="re"></p></div>`)
+}
+function shareC(){const s='BATTER---FRIEND · '+R.c;if(navigator.share)navigator.share({text:s}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(R.c).catch(()=>{})}
+function lobby(v){
+ const ks=Object.keys(v.p||{}),host=v.h===R.id,n=Math.min(MAXP,Math.max(4,ks.length+1));
+ let cells='';
+ for(let i=0;i<n;i++){const k=ks[i],p=k?v.p[k]:null;
+  cells+=p?`<div class="lc on"><div class="lcA">${av(p)}</div><b>${esc(p.n)}</b><span>${k===v.h?bi('المضيف','Host'):bi('جاهز','Ready')}</span></div>`:`<div class="lc" onclick="shareC()"><div class="lcP">+</div><span>${bi('دعوة','Invite')}</span></div>`}
+ const st=ks.length===2?(host?`<button class="ready" onclick="go()">${bi('ابدأ المباراة','Start match')}</button>`:`<p class="mu">${bi('بانتظار المضيف ليبدأ','Waiting for the host')}</p>`)
+  :ks.length>2?`<p class="mu">${bi('المباراة الحالية لشخصين فقط','Matches are 2 players for now')}</p>`
+  :`<p class="mu">${bi('شارك الكود مع أصدقائك','Share the code with friends')}</p>`;
+ modal(`<div class="lb"><div class="lbT"><button class="rnd" onclick="leave()">✕</button><button class="codeB" onclick="shareC()">⇪ <b>${R.c}</b></button><small>${ks.length}/${MAXP}</small></div>
+ <div class="lg2">${cells}</div>${st}</div>`)
+}
+function groupM(){
+ const cell=mine=>mine?`<div class="lc on"><div class="lcA">${av(S.user)}</div><b>${esc(S.user.name)}</b><span>${bi('أنت','You')}</span></div>`:`<div class="lc"><div class="lcP">+</div><span>${bi('دعوة','Invite')}</span></div>`;
+ const col=(i,nm,cls)=>`<div class="tcol"><div class="tH ${cls}">${nm}</div>${[0,1,2].map(j=>cell(TM===i&&j===0)).join('')}</div>`;
+ modal(`<div class="lb"><div class="lbT"><button class="rnd" onclick="modes()">${bi('رجوع','Back')}</button><small>${bi('فرق · 3 ضد 3','Teams · 3 vs 3')}</small></div>
+ <div class="tgrid">${col(0,bi('الفريق الذهبي','Gold team'),'tA')}${col(1,bi('الفريق الأسود','Black team'),'tB')}</div>
+ <button class="rnd" style="width:100%" onclick="TM=1-TM;groupM()">⇄ ${bi('تبديل الفريق','Switch team')}</button>
+ <button class="ready" disabled>${bi('قريباً','Coming soon')}</button>
+ <p class="mu">${bi('وضع الفرق للعب الجماعي قيد التطوير.','Team mode is in progress.')}</p></div>`)
+}
+</script>
+<style>
+.md.full{padding:0;background:radial-gradient(90% 70% at 50% 0%,#1f2846 0%,#0b0f1c 62%,#05070d 100%)}
+.md.full .w{width:100%;height:100%;max-width:none;max-height:100%;border:0;border-radius:0;box-shadow:none;background:transparent;align-items:stretch;gap:0;overflow:hidden;color:#efe8d6;text-align:start;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.md.full .mu{color:#9aa0b4;text-align:center}
+.mh{display:flex;align-items:center;gap:14px;width:100%;flex:none}
+.mh h2{flex:1;margin:0;font-size:clamp(26px,5vh,40px);font-weight:800;font-style:italic;color:#d9b77a;letter-spacing:.01em}
+.rnd{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(176,141,74,.45);color:#efe8d6;font-size:20px;cursor:pointer;font-family:inherit;flex:none}
+.mc3{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.mt{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px 14px;border:1px solid rgba(212,175,96,.35);border-radius:22px;color:#fff;cursor:pointer;overflow:hidden;font-family:inherit;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .2s ease}
+.mt:active{transform:scale(.98)}
+.mt::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.22),transparent 62%);pointer-events:none}
+.mt::after{content:'';position:absolute;left:22%;right:22%;bottom:0;height:3px;border-radius:3px;background:var(--c)}
+.mt i{font-style:normal;font-size:clamp(44px,10vh,84px);line-height:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45));position:relative}
+.mt b{font-size:clamp(24px,5vh,36px);font-style:italic;font-weight:800;position:relative}
+.mt small{font-size:14px;opacity:.88;font-weight:500;position:relative}
+.m1{background:linear-gradient(165deg,#f0a040 0%,#c2572a 55%,#6b2a1d 100%);--c:#ffd08a}
+.m2{background:linear-gradient(165deg,#e98394 0%,#a84f63 55%,#4c2233 100%);--c:#ffc2cc}
+.m3{background:linear-gradient(165deg,#5b5fa8 0%,#2f3266 55%,#14162c 100%);--c:#c7c9ff}
+.lb{flex:1;min-height:0;width:100%;max-width:none;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.lbT{display:flex;align-items:center;gap:10px;width:100%;flex:none}
+.lbT small{color:#9aa0b4;font-size:14px;margin-inline-start:auto}
+.lbT h2{font-size:clamp(24px,4.6vh,34px)}
+.codeB{font-family:inherit;font-size:20px;background:rgba(255,255,255,.05);border:1px solid rgba(176,141,74,.6);border-radius:14px;padding:9px 16px;color:#efe8d6;cursor:pointer}
+.codeB b{color:#d9b77a;letter-spacing:.16em}
+.lg2{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(118px,1fr);gap:12px;align-content:stretch}
+.lc{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;background:rgba(255,255,255,.035);border:1px dashed rgba(176,141,74,.45);border-radius:18px;cursor:pointer}
+.lc.on{border:1px solid rgba(217,183,122,.85);background:linear-gradient(160deg,rgba(176,141,74,.2),rgba(255,255,255,.03))}
+.lc span{color:#9aa0b4;font-size:13px}
+.lc b{font-size:17px}
+.lcP{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#d9b77a;border:1px dashed rgba(217,183,122,.7)}
+.lcA{transform:scale(.85)}
+.ready{width:100%;flex:none;font-family:inherit;font-style:italic;font-weight:800;font-size:24px;color:#fff;background:linear-gradient(180deg,#2aa761,#18743f);border:none;border-radius:16px;padding:16px;cursor:pointer;box-shadow:0 10px 24px rgba(24,116,63,.35)}
+.ready:disabled{opacity:.45;box-shadow:none}
+.mlist{flex:1;min-height:0;display:grid;align-content:center;gap:14px;width:100%}
+.mcard{display:flex;align-items:center;gap:16px;padding:22px 20px;background:rgba(255,255,255,.04);color:#efe8d6;border:1px solid rgba(176,141,74,.4);border-radius:20px;font-size:22px}
+.mcard small{color:#9aa0b4}
+.mcard span{font-size:34px}
+.cj{display:grid;gap:14px;justify-items:center;margin:auto 0}
+.cj b{font-size:24px;font-style:italic;color:#d9b77a}
+.cj input{max-width:320px}
+.tgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tcol{display:grid;grid-template-rows:auto repeat(3,1fr);gap:10px;min-height:0}
+.tH{border-radius:16px;padding:12px;font-size:20px;font-weight:800;font-style:italic;color:#fff;text-align:center}
+.tA{background:linear-gradient(160deg,#4a86c8,#255a94)}
+.tB{background:linear-gradient(160deg,#c05a6b,#7d2d3d)}
+</style>
+<script>
+function codeM(){
+ modal(`<div class="lb"><div class="lbT"><button class="rnd" onclick="friendM()">${bi('رجوع','Back')}</button><small>${bi('الدخول إلى غرفة','Join a room')}</small></div>
+ <div class="cj"><b>${bi('أدخل الكود','Enter the code')}</b><input id="rc" type="text" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter')jn()"></div>
+ <p class="err" id="re"></p>
+ <button class="ready" onclick="jn()">${bi('دخول','Join')}</button></div>`)
 }
 </script>
 </body>
