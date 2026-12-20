@@ -137,6 +137,19 @@ h1{font-size:54px;line-height:1.05;letter-spacing:.06em;background:linear-gradie
 .si{width:100%;height:56px;object-fit:contain}
 .stage .si{width:auto;height:min(28vh,130px);max-width:58%;filter:drop-shadow(0 8px 12px #000c)}
 .th{width:min(940px,100%)}.th .si{height:34px}
+.in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:100%;overflow:hidden}
+.rd,.rg{position:absolute;left:50%;top:50%;width:min(82vh,440px);aspect-ratio:1;margin:calc(min(82vh,440px)/-2) 0 0 calc(min(82vh,440px)/-2);border-radius:50%}
+.rd{background:conic-gradient(#f2b21c00 0 72%,#f2b21c66);animation:sw 3s linear infinite}
+.rg{border:1px solid #f2b21c55;background:repeating-radial-gradient(circle,#0000 0 40px,#f2b21c1f 41px 42px)}
+.in>*:not(.rd):not(.rg){position:relative;z-index:1}
+.lg1{font-size:min(24vh,124px)!important;letter-spacing:.14em;animation:zi 1.8s cubic-bezier(.2,.8,.2,1) both}
+.tgl{color:var(--mu);font-size:20px;animation:fi .8s 1s both;opacity:0}
+.ld{width:min(300px,60%);height:3px;background:#ffffff1a;border-radius:2px;overflow:hidden}
+.ld i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--gd));animation:ld 2.3s ease-out both}
+.sts{position:relative;height:24px;width:100%;color:var(--gd);font-size:17px}
+.sts span{position:absolute;inset:0;opacity:0;animation:ss .8s both}.sts .la{animation:fi .5s 1.6s both}
+.itp{opacity:0;animation:fi .6s 2.4s both}
+@keyframes sw{to{transform:rotate(360deg)}}@keyframes ld{from{width:0}to{width:100%}}@keyframes fi{to{opacity:1}}@keyframes ss{0%{opacity:0}25%,75%{opacity:1}100%{opacity:0}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -166,6 +179,8 @@ en:{age:'Enter your age',cont:'Continue',under:'This game is for players 18 and 
 fr:{age:'Quel âge avez-vous ?',cont:'Continuer',under:'Ce jeu est réservé aux 18 ans et plus. Vous ne pouvez pas entrer.',acct:'Connexion',guest:'Jouer en invité',perm:'Caméra et position',permd:'La caméra sert de fond de jeu. La position définit votre région.',enable:'Activer',camno:'Caméra bloquée. Autorisez-la dans les réglages du navigateur, puis réessayez.',name:'Pseudo',gal:'Depuis la galerie',sug:'Suggestions',save:'Enregistrer',chg:'Changer de compte Gmail',out:'Se déconnecter',play:'Jouer',weap:'Armes',dark:'Trop sombre',darkd:'Ne jouez pas dans le noir.',rot:'Tournez votre téléphone en paysage',rl:'RECHARGER',resume:'Reprendre',quit:'Quitter',pause:'Pause',score:'Score',google:'Se connecter avec Gmail',gerr:'Échec de la connexion',again:'Rejouer',menu:'Menu',lang:'Langue',prof:'Profil',room:'Salle',mk:'Créer une salle',jn:'Rejoindre avec un code',start:'Lancer le duel',wait:'En attente de votre ami… partagez le code',wait2:'En attente du lancement par l’hôte…',norm:'Salle introuvable ou déjà lancée',full:'Salle pleine',win:'Victoire !',lose:'Défaite',rerr:'Serveur injoignable',close:'Fermer'}};
 Object.assign(T.ar,{play:'العب ضد الدرون',shop:'المتجر',set:'الإعدادات',eq:'مجهّز',equip:'تجهيز',sound:'الصوت',vib:'الاهتزاز',qual:'جودة الرسوم',diff:'صعوبة الدرون',q0:'منخفضة',q1:'متوسطة',q2:'عالية',d0:'سهل',d1:'عادي',d2:'صعب',over:'سقطت!',wave:'الموجة',tap:'المس للبدء',introd:'ستطلب اللعبة الكاميرا والموقع',no3d:'لم يتحمّل محرك 3D. اتصل بالإنترنت مرة واحدة ثم أعد المحاولة.'});
 Object.assign(T.en,{play:'Play vs drones',shop:'Shop',set:'Settings',eq:'Equipped',equip:'Equip',sound:'Sound',vib:'Vibration',qual:'Graphics',diff:'Drone difficulty',q0:'Low',q1:'Medium',q2:'High',d0:'Easy',d1:'Normal',d2:'Hard',over:'You fell!',wave:'Wave',tap:'TAP TO START',introd:'The game will ask for camera and location',no3d:'3D engine failed to load. Connect to the internet once, then retry.'});
+Object.assign(T.ar,{tag:'قاتل الدرونات في عالمك الحقيقي',ld1:'تهيئة الكاميرا…',ld2:'تحميل الدرونات…',ld3:'جاهز للقتال'});
+Object.assign(T.en,{tag:'Fight drones in your real world',ld1:'Calibrating camera…',ld2:'Launching drones…',ld3:'Ready for combat'});
 // d=damage m=magazine r=ms between shots rl=reload ms a=auto; p=silhouette path (replace with real images via the img field)
 const W0=[
 {n:'P17',d:34,m:17,r:280,rl:1300,c:'#e8892c',v:[22,12,44],p:'M12 8h64v10H58l-4 5v14H38V23l-4-5H12z'},
@@ -184,6 +199,7 @@ X(4,{n:'S12P',d:70,m:12,r:500,rl:2800,a:1,l:.9,$:2200}),
 X(3,{n:'LMG-9',d:26,m:80,r:70,rl:4200,l:.95,$:3000,c:'#e5484d'}),
 X(5,{n:'AWP-X',d:180,m:5,r:1300,rl:2800,l:1.05,$:3500}),
 X(5,{n:'RAIL',d:600,m:3,r:1800,rl:3200,l:1.1,$:6000,c:'#5ec8ff'})]);
+W.forEach((w,i)=>w.k=['pistol','revolver','smg','ar','shotgun','sniper','pistol2','smg2','carbine','ak','shotgun2','lmg','sniper2','rail'][i]);
 const own=i=>(S.own=S.own||[0,1]).includes(i);
 const EM=['🦅','🐺','🦂','🐍','🦁','🦈','🐉','💀'];
 const $=s=>document.querySelector(s);
@@ -263,8 +279,8 @@ function sett(){const o=(a,v)=>a.map((x,i)=>`<option value="${i}" ${i==v?'select
  <button class="bt pri" onclick="$('.md').remove()">${t('close')}</button>`)}
 async function pc(){try{(await navigator.mediaDevices.getUserMedia({video:true})).getTracks().forEach(x=>x.stop());$('#se').textContent='📷 ✓'}catch(e){$('#se').textContent=t('camno')}}
 function pl(){navigator.geolocation?navigator.geolocation.getCurrentPosition(()=>$('#se').textContent='📍 ✓',()=>$('#se').textContent='📍 ✗',{timeout:8000}):0}
-function intro(){app(`<h1 style="font-size:96px;animation:zi 1.2s both">ZONE</h1><p class="mu">📷 📍 ${t('introd')}</p><button class="bt pri big" onclick="enter()">${t('tap')}</button>`)}
-async function enter(){await perm();booted=1;route()}
+function intro(){app(`<div class="in"><div class="rd"></div><div class="rg"></div><h1 class="lg1">ZONE</h1><div class="tgl">${t('tag')}</div><div class="ld"><i></i></div><div class="sts"><span>${t('ld1')}</span><span style="animation-delay:.8s">${t('ld2')}</span><span class="la" style="animation-delay:1.6s">${t('ld3')}</span></div><button class="bt pri big itp" onclick="enter()">${t('tap')}</button></div>`)}
+async function enter(){snd(.6,1.2);await perm();booted=1;route()}
 let tmp;
 function prof(keep){
  if(!keep)tmp={...S.user};else if($('#pn'))tmp.name=$('#pn').value;
@@ -298,37 +314,57 @@ function snd(n=.12,g=1){if(S.sd)return;try{AC=AC||new AudioContext();const k=AC.
 // s=scout g=gunner k=kamikaze (one-hit kill) t=tank (heavy) z=golden secret drone
 const DT={s:{hp:60,sp:4,sz:1.1,rw:20,dm:6,fr:2800,c:0x2d3138,led:0x35ff7a},g:{hp:150,sp:3,sz:1.4,rw:20,dm:10,fr:2000,c:0x3a3f47,led:0xffb020},k:{hp:350,sp:11,sz:1.5,rw:100,dm:100,fr:0,kam:1,c:0x4a1d1d,led:0xff2020},t:{hp:1200,sp:2,sz:2.4,rw:250,dm:35,fr:3200,c:0x22262c,led:0xff2020},z:{hp:200,sp:9,sz:1.2,rw:300,dm:0,fr:0,c:0xd4a017,led:0xffffff}};
 function mkDrone(k){
- const T=DT[k],g=new THREE.Group(),M=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r}),
- add=(geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);g.add(o);return o},bm=M(T.c,.5,.4);
- add(new THREE.BoxGeometry(.5,.14,.7),bm,0,0,0);
- const tp=add(new THREE.SphereGeometry(.2,14,10),M(T.c,.4,.3),0,.08,0);tp.scale.set(1,.55,1.4);
- add(new THREE.SphereGeometry(.09,12,10),M(0x0a0a0c,.3,.15),0,-.1,.33);
- g.led=add(new THREE.SphereGeometry(.045,8,6),new THREE.MeshBasicMaterial({color:T.led}),0,.02,.37);
+ const J=THREE,T=DT[k],g=new J.Group(),M=(c,m,r)=>new J.MeshStandardMaterial({color:c,metalness:m,roughness:r}),
+ add=(geo,mat,x,y,z)=>{const o=new J.Mesh(geo,mat);o.position.set(x,y,z);g.add(o);return o},
+ bm=M(T.c,.6,.28),dk=M(0x0d0e10,.6,.35),gs=M(0x0a1a2a,.95,.05),ml=c=>new J.MeshBasicMaterial({color:c});
+ const sh=add(new J.SphereGeometry(.26,20,14),bm,0,.03,0);sh.scale.set(1,.42,1.5);
+ add(new J.BoxGeometry(.3,.07,.6),dk,0,-.065,.0);add(new J.BoxGeometry(.2,.012,.5),M(0x6a6f78,.9,.3),0,.105,-.02);
+ add(new J.SphereGeometry(.07,14,10),dk,0,-.1,.34);add(new J.CylinderGeometry(.034,.034,.05,12),gs,0,-.1,.405).rotation.x=Math.PI/2;
+ add(new J.CylinderGeometry(.005,.005,.22,6),dk,.08,.17,-.3);add(new J.CylinderGeometry(.005,.005,.22,6),dk,-.08,.17,-.3);
+ g.led=add(new J.SphereGeometry(.03,8,6),ml(T.led),0,.085,.36);
+ add(new J.SphereGeometry(.022,8,6),ml(0xff2020),-.15,.0,-.42);add(new J.SphereGeometry(.022,8,6),ml(0x20ff40),.15,.0,-.42);
+ if(k=='k'){add(new J.ConeGeometry(.1,.34,14),M(0xb02020,.4,.4),0,-.03,.58).rotation.x=Math.PI/2;add(new J.BoxGeometry(.22,.12,.34),M(0x7a1a1a,.3,.5),0,-.16,.0)}
+ if(k=='t'){add(new J.BoxGeometry(.7,.05,1),dk,0,.14,0);add(new J.CylinderGeometry(.035,.035,.6,10),dk,0,-.2,.35).rotation.x=Math.PI/2;add(new J.BoxGeometry(.12,.1,.4),M(0x3a3f47,.7,.4),.28,-.12,.05);add(new J.BoxGeometry(.12,.1,.4),M(0x3a3f47,.7,.4),-.28,-.12,.05)}
+ if(k=='g')add(new J.CylinderGeometry(.022,.022,.3,10),dk,0,-.2,.28).rotation.x=Math.PI/2;
  g.pr=[];
  for(const x of[-1,1])for(const z of[-1,1]){
-  const a=add(new THREE.BoxGeometry(.8,.035,.06),bm,x*.3,0,z*.3);a.rotation.y=x*z>0?-Math.PI/4:Math.PI/4;
-  add(new THREE.CylinderGeometry(.065,.065,.1,10),M(0x111111,.5,.4),x*.58,.04,z*.58);
-  g.pr.push(add(new THREE.BoxGeometry(.62,.012,.07),M(0x0c0c0c,.2,.6),x*.58,.1,z*.58));
-  add(new THREE.CylinderGeometry(.31,.31,.004,18),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.07}),x*.58,.1,z*.58);
+  const a=add(new J.BoxGeometry(.72,.04,.07),bm,x*.25,0,z*.25);a.rotation.y=x*z>0?-Math.PI/4:Math.PI/4;
+  add(new J.CylinderGeometry(.065,.075,.09,14),dk,x*.5,.05,z*.5);add(new J.CylinderGeometry(.012,.012,.2,6),dk,x*.46,-.1,z*.46).rotation.z=x*.35;
+  const r=new J.Group();r.position.set(x*.5,.11,z*.5);
+  r.add(new J.Mesh(new J.BoxGeometry(.6,.008,.05),dk));r.add(new J.Mesh(new J.CylinderGeometry(.025,.025,.03,8),bm));g.add(r);g.pr.push(r);
+  add(new J.CylinderGeometry(.31,.31,.004,22),new J.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.06}),x*.5,.11,z*.5);
  }
  g.scale.setScalar(T.sz);return g}
 // first-person weapon + gloved hands (barrel points to -z)
 function gun(w,nh){
- const g=new THREE.Group(),M=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r}),
- B=(a,b,c,x,y,z,mt,rx)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),mt);o.position.set(x,y,z);if(rx)o.rotation.x=rx;g.add(o);return o},
- Y=(r,l,x,y,z,mt)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,14),mt);o.rotation.x=Math.PI/2;o.position.set(x,y,z);g.add(o)},
- s=M(0x30343a,.85,.32),p=M(0x2b2c30,.2,.7),gl=M(0x131416,0,.95),sl=M(0x39402f,0,.9),L=w.l,pi=L<.4;
- B(.05,.07,L*.5,0,0,-L*.3,s);B(.03,.012,L*.45,0,.042,-L*.3,s);B(.04,.012,.058,0,-.16,-L*.32,M(w.c,.3,.5));B(.012,.03,.07,0,-.05,-.04,s);
- Y(.013,L*.55,0,.012,-L*.72,s);Y(.019,.05,0,.012,-L*.97,s);
- B(.042,.11,.055,0,-.085,.02,p,.25);
- if(!pi){B(.036,.13,.05,0,-.1,-L*.32,p,.12);B(.06,.06,L*.3,0,-.005,-L*.62,p)}
- if(L>.55)B(.045,.085,.2,0,-.005,.17,p);
- if(w.sc)Y(.026,.2,0,.07,-L*.3,s);else{B(.008,.02,.008,0,.045,-L*.97,s);B(.02,.016,.008,0,.045,-L*.08,s)}
+ const J=THREE,g=new J.Group(),M=(c,m,r)=>new J.MeshStandardMaterial({color:c,metalness:m,roughness:r}),
+ B=(a,b,c,x,y,z,mt,rx)=>{const o=new J.Mesh(new J.BoxGeometry(a,b,c),mt);o.position.set(x,y,z);if(rx)o.rotation.x=rx;g.add(o);return o},
+ Y=(r,l,x,y,z,mt)=>{const o=new J.Mesh(new J.CylinderGeometry(r,r,l,14),mt);o.rotation.x=Math.PI/2;o.position.set(x,y,z);g.add(o)},
+ Xc=(r,l,x,y,z,mt)=>{const o=new J.Mesh(new J.CylinderGeometry(r,r,l,16),mt);o.rotation.z=Math.PI/2;o.position.set(x,y,z);g.add(o)},
+ s=M(0x30343a,.85,.32),d=M(0x15171a,.8,.4),p=M(0x2b2c30,.2,.7),wd=M(0x6b4423,.05,.6),gn=M(0x3f5a3a,.1,.6),gl=M(0x131416,0,.95),sl=M(0x39402f,0,.9),ac=M(w.c,.3,.5),cy=new J.MeshBasicMaterial({color:0x5ec8ff}),
+ L=w.l,k=w.k,pi=k=='pistol'||k=='pistol2'||k=='revolver';let gm=p;
+ const scope=(z,r)=>{Y(r,.2,0,.075,z,d);Y(r*1.35,.05,0,.075,z-.11,d);Y(r*1.1,.04,0,.075,z+.1,d);Y(r*1.2,.004,0,.075,z-.137,cy);B(.014,.03,.02,0,.05,z-.05,d);B(.014,.03,.02,0,.05,z+.05,d)};
+ switch(k){
+ case'pistol':B(.036,.045,L*.8,0,.022,-L*.3,s);B(.034,.03,L*.7,0,-.012,-L*.28,p);Y(.011,L*.1,0,.022,-L*.74,d);B(.008,.01,.008,0,.052,-L*.66,d);B(.016,.01,.008,0,.052,-.04,d);break;
+ case'pistol2':B(.04,.058,L*.88,0,.026,-L*.33,s);B(.038,.03,L*.7,0,-.015,-L*.28,p);Y(.014,L*.2,0,.022,-L*.82,d);B(.026,.01,L*.4,0,.06,-L*.3,d);B(.034,.024,.04,0,.022,-L*.98,d);break;
+ case'revolver':B(.04,.07,.13,0,0,-.07,s);Y(.034,.085,0,.004,-.1,d);Y(.015,L*.6,0,.02,-L*.62,s);Y(.012,L*.45,0,-.01,-L*.58,d);B(.01,.03,.015,0,.045,0,d);B(.008,.014,.008,0,.04,-L*.92,d);gm=wd;break;
+ case'smg':B(.05,.07,L*.55,0,0,-L*.28,s);Y(.026,L*.4,0,.012,-L*.8,d);B(.03,.2,.05,0,-.14,-L*.3,d);B(.028,.08,.03,0,-.07,-L*.6,p);B(.03,.012,L*.4,0,.042,-L*.3,s);B(.03,.03,.04,0,.065,-L*.3,d);B(.03,.03,.16,0,0,.12,d);break;
+ case'smg2':B(.045,.065,L*.6,0,0,-L*.3,s);Y(.012,L*.3,0,.012,-L*.85,d);B(.025,.012,L*.55,0,.04,-L*.3,s);B(.03,.028,.045,0,.062,-L*.3,d);B(.022,.07,.03,0,-.06,-L*.6,p);B(.006,.006,.16,.016,.01,.12,d);B(.006,.006,.16,-.016,.01,.12,d);B(.04,.04,.01,0,.01,.2,p);break;
+ case'ar':B(.055,.07,L*.5,0,0,-L*.3,s);B(.05,.05,L*.3,0,-.003,-L*.72,d);Y(.011,L*.12,0,.01,-L*.97,s);B(.03,.03,.05,0,.01,-L,ac);B(.03,.045,.12,0,.06,-L*.3,d);Y(.02,.1,0,.07,-L*.3,cy);B(.034,.14,.05,0,-.1,-L*.34,d);B(.04,.07,.04,0,0,.14,p);B(.03,.03,.14,0,.02,.1,d);break;
+ case'carbine':B(.05,.065,L*.38,0,0,-L*.24,s);Y(.03,L*.38,0,.004,-L*.64,d);Y(.011,L*.2,0,.01,-L*.95,s);Y(.018,.05,0,.01,-L*.99,d);B(.022,.01,L*.5,0,.04,-L*.4,s);B(.035,.03,.05,0,.06,-L*.3,d);B(.014,.045,.01,0,.065,-L*.7,d);B(.03,.13,.05,0,-.1,-L*.32,d,.12);B(.028,.08,.03,0,-.07,-L*.62,p,.2);B(.04,.07,.16,0,-.01,.16,p);break;
+ case'ak':gm=wd;B(.05,.06,L*.4,0,.002,-L*.25,s);B(.045,.05,L*.3,0,-.002,-L*.65,wd);Y(.011,L*.3,0,.012,-L*.88,s);Y(.01,L*.4,0,.04,-L*.62,d);B(.006,.04,.006,0,.05,-L*.98,d);B(.03,.1,.05,0,-.08,-L*.3,d,.2);B(.03,.1,.05,0,-.17,-L*.27,d,.5);B(.04,.08,.2,0,-.02,.16,wd,-.1);break;
+ case'shotgun':gm=wd;B(.045,.06,L*.3,0,0,-L*.15,s);Y(.016,L*.7,0,.012,-L*.62,s);Y(.014,L*.55,0,-.012,-L*.57,s);B(.05,.04,.16,0,-.012,-L*.58,wd);B(.04,.08,.24,0,-.02,.17,wd,-.08);B(.006,.012,.006,0,.03,-L*.97,d);break;
+ case'shotgun2':B(.05,.07,L*.4,0,0,-L*.22,s);Y(.017,L*.55,0,.014,-L*.66,s);Y(.025,L*.3,0,.018,-L*.6,d);Xc(.05,.07,0,-.09,-L*.3,d);B(.04,.075,.2,0,-.01,.16,p);B(.03,.012,L*.4,0,.042,-L*.3,s);break;
+ case'sniper':B(.04,.065,L*.3,0,0,-L*.3,s);Y(.013,L*.5,0,.012,-L*.75,s);scope(-L*.32,.026);Xc(.005,.06,.04,.018,-L*.2,s);B(.04,.085,.3,0,-.015,.2,p,-.05);B(.004,.1,.004,.03,-.06,-L*.55,d,.3);B(.004,.1,.004,-.03,-.06,-L*.55,d,.3);Y(.02,.07,0,.012,-L*.98,d);break;
+ case'sniper2':gm=gn;B(.045,.07,L*.28,0,0,-L*.3,s);Y(.015,L*.55,0,.012,-L*.74,s);scope(-L*.3,.034);Xc(.006,.07,.045,.02,-L*.2,s);B(.045,.09,.34,0,-.015,.22,gn,-.05);B(.03,.04,.1,0,.012,-L*.99,d);B(.045,.03,.12,0,.04,.1,gn);break;
+ case'lmg':B(.055,.075,L*.38,0,0,-L*.25,s);Y(.034,L*.38,0,.01,-L*.65,d);Y(.014,L*.2,0,.012,-L*.94,s);B(.065,.1,.12,0,-.1,-L*.26,d);B(.02,.02,.1,.04,-.08,-L*.2,s);B(.012,.05,.05,0,.065,-L*.45,d);B(.004,.12,.004,.03,-.07,-L*.7,d,.3);B(.004,.12,.004,-.03,-.07,-L*.7,d,.3);B(.04,.08,.2,0,-.01,.17,p);B(.034,.012,L*.4,0,.045,-L*.3,s);break;
+ default:B(.05,.07,L*.45,0,0,-L*.28,d);B(.012,.012,L*.6,.022,.012,-L*.7,s);B(.012,.012,L*.6,-.022,.012,-L*.7,s);for(let i=0;i<6;i++){const o=new J.Mesh(new J.TorusGeometry(.03,.005,6,16),cy);o.position.set(0,.012,-L*(.45+.085*i));g.add(o)}B(.03,.05,.1,0,.05,-L*.25,cy);B(.04,.07,.15,0,-.01,.14,d)}
+ B(.042,.11,.055,0,-.085,.02,gm,.25);B(.012,.03,.07,0,-.05,-.04,s);
  if(!nh){B(.062,.07,.1,0,-.13,.025,gl,.25);B(.03,.03,.07,.036,-.1,0,gl);
  B(.075,.07,.14,0,-.05,pi?-L*.45:-L*.62,gl);
  B(.085,.085,.5,.02,-.17,.3,sl,.45);
  B(.085,.085,.5,-.07,-.12,(pi?-L*.45:-L*.62)+.34,sl,.4).rotation.z=.2}
- const f=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshBasicMaterial({color:0xffd070}));f.position.set(0,.012,-L-.03);f.visible=false;g.add(f);g.mf=f;
+ const f=new J.Mesh(new J.SphereGeometry(.035,8,6),new J.MeshBasicMaterial({color:0xffd070}));f.position.set(0,.012,-L-.03);f.visible=false;g.add(f);g.mf=f;
  return g}
 const TH={};let TR,TS,TC;
 function envFor(r){try{const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'#d6e6ff');g.addColorStop(.5,'#8b9099');g.addColorStop(.55,'#2a2420');g.addColorStop(1,'#0c0a08');x.fillStyle=g;x.fillRect(0,0,256,128);x.fillStyle='#fff';x.fillRect(60,16,56,14);x.fillRect(170,28,30,10);const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(r),e=pm.fromEquirectangular(t).texture;pm.dispose();return e}catch(e){return null}}
