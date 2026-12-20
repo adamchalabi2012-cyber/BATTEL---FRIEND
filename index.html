@@ -64,7 +64,7 @@ input[type=number],input[type=text]{font-family:inherit;color:var(--tx);backgrou
 .hud{position:absolute;z-index:3;font-style:italic;font-weight:800;color:#fff}
 #pz{position:absolute;z-index:3;top:14px;left:20px;width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:transparent;color:#fff;font-size:18px}
 #sc{left:24px;top:80px;font-size:30px}
-#tb{position:absolute;z-index:3;left:30px;top:124px;bottom:150px;width:8px;border-radius:4px;background:#ffffff33;overflow:hidden}
+#tb{position:absolute;z-index:3;left:30px;top:150px;bottom:150px;width:8px;border-radius:4px;background:#ffffff33;overflow:hidden}
 #tb i{position:absolute;inset:auto 0 0;background:#fff;height:100%}
 #am{right:22px;top:12px;font-size:36px}#am small{font-size:18px;opacity:.7}
 #ab{position:absolute;z-index:3;right:22px;top:62px;bottom:150px;width:20px;display:flex;flex-direction:column;gap:2px}
@@ -72,7 +72,7 @@ input[type=number],input[type=text]{font-family:inherit;color:var(--tx);backgrou
 .rb{position:absolute;z-index:3;bottom:max(24px,env(safe-area-inset-bottom));width:86px;height:86px;border-radius:50%;border:3px solid #cfc6c0aa;background:#00000040;color:#e6ddd6;font-family:inherit;font-style:italic;font-weight:800;font-size:19px}
 #aim{left:max(40px,env(safe-area-inset-left))}
 #fire{right:max(40px,env(safe-area-inset-right))}
-#rl{right:150px;width:62px;height:62px;font-size:14px}
+#rl{right:max(52px,env(safe-area-inset-right));bottom:max(126px,calc(env(safe-area-inset-bottom) + 110px));width:60px;height:60px;font-size:13px}
 .rb:active,.rb.on{background:#f2b21c59;border-color:var(--gd)}
 #dk{position:absolute;z-index:4;left:50%;top:10px;transform:translateX(-50%);text-align:center;background:radial-gradient(#000c,#0000 75%);padding:8px 50px;pointer-events:none;white-space:nowrap}
 #dk b{display:block;font-size:34px;line-height:1.1;font-style:italic}
@@ -415,6 +415,31 @@ function mkDrone(k){
  }
  g.scale.setScalar(T.sz);return g}
 // first-person weapon + gloved hands (barrel points to -z)
+// Pure-data description of first-person gloved hands + forearms (gun space: barrel -z, up +y, camera sees the gun's left (-x) side)
+function handPrims(pi,L){
+ const P=[],S=(a,b,r1,r2,m)=>P.push({t:'s',a,b,r1,r2,m}),E=(c,r,m,rot)=>P.push({t:'e',c,r,m,rot:rot||[0,0,0]});
+ const zc=y=>.02-(y+.085)*.255; // grip centre z at height y (grip is tilted back at the bottom)
+ const chain=(pts,r,m,k=.12)=>{for(let i=0;i<pts.length-1;i++)S(pts[i],pts[i+1],r*(1-k*i),r*(1-k*(i+1)),m)};
+ const dir=(a,b)=>{const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...d);return d.map(v=>v/l)};
+ const add=(a,d,l)=>[a[0]+d[0]*l,a[1]+d[1]*l,a[2]+d[2]*l];
+ const arm=(w,e,r0,r1)=>{const d=dir(w,e),c=add(w,d,.045),s=add(w,d,.04);S(w,c,r0*1.04,r0*1.06,'cf');S(s,e,r0*1.15,r1,'sv');S(add(w,d,.05),add(w,d,.062),r0*1.18,r0*1.18,'st')};
+ // ---- right (firing) hand: palm on the +x side of the grip, fingers wrap round the front to the visible left side
+ const g=y=>zc(y);
+ E([.034,-.078,g(-.078)+.034],[.022,.05,.04],'gl',[-.25,0,0]);
+ for(const [y,r] of [[-.066,.0098],[-.088,.0096],[-.11,.0088]])
+  chain([[.032,y,g(y)+.03],[.031,y,g(y)-.02],[.008,y,g(y)-.036],[-.022,y,g(y)-.026]],r,'gl');
+ chain([[.035,-.043,g(-.043)+.034],[.032,-.044,-.02],[.026,-.046,-.052]],.0098,'gl',.07); // trigger finger
+ chain([[.03,-.05,.062],[.012,-.03,.05],[-.008,-.016,.028],[-.026,-.014,-.004]],.0108,'gl',.1); // thumb along the left side
+ E([.046,-.052,.076],[.016,.016,.02],'pd',[0,0,0]); // knuckle pad
+ arm([.052,-.092,.105],[.15,-.26,.52],.03,.048);
+ // ---- left (support) hand: cups the hand-guard, back of the hand faces the camera
+ const zh=pi?-L*.45:-L*.62;
+ E([-.054,-.068,zh+.012],[.018,.036,.058],'gl',[0,0,0]);
+ E([-.07,-.06,zh+.01],[.01,.03,.05],'pd',[0,0,0]); // back-of-hand protection
+ [-.024,-.003,.018,.038].forEach((o,i)=>chain([[-.05,-.056,zh+o],[-.038,-.1,zh+o],[.008,-.105,zh+o],[.045,-.078,zh+o],[.047,-.046,zh+o]],.0096-i*.0004,'gl',.06));
+ chain([[-.052,-.04,zh+.066],[-.048,-.022,zh+.04],[-.042,-.008,zh+.01],[-.036,-.004,zh-.026]],.0108,'gl',.1); // thumb
+ arm([-.06,-.1,zh+.1],[-.15,-.25,zh+.52],.031,.05);
+ return P}
 function gun(w,nh){
  const J=THREE,g=new J.Group(),M=(c,m,r)=>new J.MeshStandardMaterial({color:c,metalness:m,roughness:r}),
  B=(a,b,c,x,y,z,mt,rx)=>{const o=new J.Mesh(new J.BoxGeometry(a,b,c),mt);o.position.set(x,y,z);if(rx)o.rotation.x=rx;g.add(o);return o},
@@ -438,11 +463,14 @@ function gun(w,nh){
  case'sniper2':gm=gn;B(.045,.07,L*.28,0,0,-L*.3,s);Y(.015,L*.55,0,.012,-L*.74,s);scope(-L*.3,.034);Xc(.006,.07,.045,.02,-L*.2,s);B(.045,.09,.34,0,-.015,.22,gn,-.05);B(.03,.04,.1,0,.012,-L*.99,d);B(.045,.03,.12,0,.04,.1,gn);break;
  case'lmg':B(.055,.075,L*.38,0,0,-L*.25,s);Y(.034,L*.38,0,.01,-L*.65,d);Y(.014,L*.2,0,.012,-L*.94,s);B(.065,.1,.12,0,-.1,-L*.26,d);B(.02,.02,.1,.04,-.08,-L*.2,s);B(.012,.05,.05,0,.065,-L*.45,d);B(.004,.12,.004,.03,-.07,-L*.7,d,.3);B(.004,.12,.004,-.03,-.07,-L*.7,d,.3);B(.04,.08,.2,0,-.01,.17,p);B(.034,.012,L*.4,0,.045,-L*.3,s);break;
  default:B(.05,.07,L*.45,0,0,-L*.28,d);B(.012,.012,L*.6,.022,.012,-L*.7,s);B(.012,.012,L*.6,-.022,.012,-L*.7,s);for(let i=0;i<6;i++){const o=new J.Mesh(new J.TorusGeometry(.03,.005,6,16),cy);o.position.set(0,.012,-L*(.45+.085*i));g.add(o)}B(.03,.05,.1,0,.05,-L*.25,cy);B(.04,.07,.15,0,-.01,.14,d)}
- B(.042,.11,.055,0,-.085,.02,gm,.25);B(.012,.03,.07,0,-.05,-.04,s);
- if(!nh){B(.062,.07,.1,0,-.13,.025,gl,.25);B(.03,.03,.07,.036,-.1,0,gl);
- B(.075,.07,.14,0,-.05,pi?-L*.45:-L*.62,gl);
- B(.085,.085,.5,.02,-.17,.3,sl,.45);
- B(.085,.085,.5,-.07,-.12,(pi?-L*.45:-L*.62)+.34,sl,.4).rotation.z=.2}
+ B(.042,.11,.055,0,-.085,.02,gm,-.25);B(.012,.03,.07,0,-.05,-.04,s);
+ if(!nh){
+  const mt={gl:M(0x1c1e22,.05,.82),pd:M(0x2f3237,.1,.6),sv:M(0x24281f,0,.96),cf:M(0x0f1011,0,.9),st:M(0x44473f,0,.92)},V=(x,y,z)=>new J.Vector3(x,y,z),up=V(0,1,0);
+  for(const q of handPrims(pi,L)){
+   if(q.t=='s'){const a=V(...q.a),b=V(...q.b),dd=b.clone().sub(a),l=dd.length(),m=new J.Mesh(new J.CylinderGeometry(q.r2,q.r1,l,12),mt[q.m]);
+    m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(up,dd.normalize());g.add(m);
+    for(const [c,r] of [[a,q.r1],[b,q.r2]]){const o=new J.Mesh(new J.SphereGeometry(r,12,9),mt[q.m]);o.position.copy(c);g.add(o)}}
+   else{const o=new J.Mesh(new J.SphereGeometry(1,14,10),mt[q.m]);o.scale.set(...q.r);o.position.set(...q.c);o.rotation.set(...q.rot);g.add(o)}}}
  const f=new J.Mesh(new J.SphereGeometry(.035,8,6),new J.MeshBasicMaterial({color:0xffd070}));f.position.set(0,.012,-L-.03);f.visible=false;g.add(f);g.mf=f;
  return g}
 const TH={};let TR,TS,TC;
