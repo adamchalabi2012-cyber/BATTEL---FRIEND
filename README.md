@@ -1,4 +1,4 @@
-# Light Wars
+# BATTEL---FRIEND
 
 ## النشر على GitHub Pages
 1. أنشئ مستودعاً على GitHub وارفع كل ملفات المجلد في الجذر.
