@@ -943,9 +943,9 @@ let TM=0;
 function modes(){
  modal(`<div class="mh"><button class="rnd" onclick="$('.md').remove()">✕</button><h2>${bi('اختر النمط','Choose mode')}</h2></div>
  <div class="mc3">
- <button class="mt m1" onclick="$('.md').remove();play()"><i>🚁</i><b>${bi('منفرد','Solo')}</b><small>${bi('ضد الدرون','vs drones')}</small></button>
- <button class="mt m2" onclick="friendM()"><i>🔫</i><b>${bi('الجميع','Free for all')}</b><small>${bi('مع أصدقائك','With friends')}</small></button>
- <button class="mt m3" onclick="groupM()"><i>🐺</i><b>${bi('فرق','Teams')}</b><small>${bi('3 ضد 3','3 vs 3')}</small></button>
+ <button class="mt m1" onclick="$('.md').remove();play()"><i><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="14" r="7"/><circle cx="37" cy="14" r="7"/><circle cx="11" cy="34" r="7"/><circle cx="37" cy="34" r="7"/><path d="M16 19l16 10M32 19L16 29"/><rect x="18" y="19" width="12" height="10" rx="3"/></svg></i><b>${bi('منفرد','Solo')}</b><small>${bi('ضد الدرون','vs drones')}</small></button>
+ <button class="mt m2" onclick="friendM()"><i><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14"/><path d="M24 4v12M24 32v12M4 24h12M32 24h12"/><circle cx="24" cy="24" r="2"/></svg></i><b>${bi('الجميع','Free for all')}</b><small>${bi('مع أصدقائك','With friends')}</small></button>
+ <button class="mt m3" onclick="groupM()"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z"/><path d="M16 20l8 7 8-7M16 27l8 7 8-7"/></svg></i><b>${bi('فرق','Teams')}</b><small>${bi('3 ضد 3','3 vs 3')}</small></button>
  </div>`)
 }
 function friendM(){
@@ -1009,10 +1009,4 @@ function groupM(){
 .lc b{font-size:17px}
 .lcP{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#d9b77a;border:1px dashed rgba(217,183,122,.7)}
 .lcA{transform:scale(.85)}
-.ready{width:100%;flex:none;font-family:inherit;font-style:italic;font-weight:800;font-size:24px;color:#fff;background:linear-gradient(180deg,#2aa761,#18743f);border:none;border-radius:16px;padding:16px;cursor:pointer;box-shadow:0 10px 24px rgba(24,116,63,.35)}
-.ready:disabled{opacity:.45;box-shadow:none}
-.mlist{flex:1;min-height:0;display:grid;align-content:center;gap:14px;width:100%}
-.mcard{display:flex;align-items:center;gap:16px;padding:22px 20px;background:rgba(255,255,255,.04);color:#efe8d6;border:1px solid rgba(176,141,74,.4);border-radius:20px;font-size:22px}
-.mcard small{color:#9aa0b4}
-.mcard span{font-size:34px}
-.cj{display:grid;gap:
+.ready{width:100%;flex:none;font-family:inherit;font-style:italic;font-weight:800;font
